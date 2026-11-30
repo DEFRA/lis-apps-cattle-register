@@ -15,7 +15,7 @@ import {
   DATE_FORMAT,
   ISO_DATE_FORMAT
 } from '#server/common/helpers/calendar-date.js'
-import { plainEarTag } from '#server/common/helpers/ear-tag.js'
+import { plainEarTag } from '@defra/lis-species-cattle'
 
 /** @import { CustomHelpers, ErrorReport } from 'joi' */
 /** @import { Dam } from '#server/services/be4fe/data.js' */

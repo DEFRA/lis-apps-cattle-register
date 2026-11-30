@@ -5,7 +5,7 @@ import * as dataClient from '#server/services/be4fe/data.js'
 import { pathAfterSave } from '../check-return.js'
 import { calfPagePath } from '../paths.js'
 import { trimAnswers } from '@defra/lis-infra-ui-services/journey'
-import { isTooLongEarTagNumber } from '#server/journeys/register/answer.js'
+import { isTooLongEarTagNumber } from '@defra/lis-species-cattle'
 import { registration } from '#server/journeys/register/registration.js'
 import { buildViewModel } from './view-model.js'
 

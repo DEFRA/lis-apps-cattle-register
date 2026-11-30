@@ -1,4 +1,5 @@
 import { getMountPath } from '@defra/lis-hubs-infra-registry'
+import { breedListText, breedOptions } from '@defra/lis-species-cattle'
 
 import { format } from 'date-fns'
 
@@ -7,10 +8,6 @@ import { backLinkPath, keepReturn } from '../check-return.js'
 import { echoed } from '../form-limits.js'
 import { calfPagePath, submissionPath, newCalfPath } from '../paths.js'
 import { getMessage } from './messages.js'
-import {
-  breedOptions,
-  breedText
-} from '#server/journeys/register/calf-details.js'
 
 /** @import { CalfDetailsAnswers } from '#server/journeys/register/calf-details.js' */
 
@@ -81,7 +78,7 @@ export function buildViewModel({
     values: {
       ...values,
       earTagNumber: echoed(values.earTagNumber),
-      breed: breedText(echoed(values.breed))
+      breed: breedListText(echoed(values.breed))
     },
     earTagItems,
     // The breed list as text, so that a breed typed some other way reaches

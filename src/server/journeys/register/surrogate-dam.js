@@ -7,7 +7,7 @@
  */
 import Joi from 'joi'
 
-import { plainEarTag } from '#server/common/helpers/ear-tag.js'
+import { plainEarTag } from '@defra/lis-species-cattle'
 
 import { earTagNumber, optionalEarTagNumber, REQUIRED } from './answer.js'
 import { DAM_MESSAGES, damThatCalved } from './dam-checks.js'
