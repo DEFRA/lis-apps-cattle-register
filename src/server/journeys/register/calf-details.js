@@ -3,80 +3,23 @@
  * backend-for-frontend stores whatever it is given, so every field rule
  * lives here and runs before anything is saved.
  */
-import { breeds } from '@defra/lis-species-cattle'
+import {
+  breeds,
+  isTooLongBreed,
+  isTooLongEarTagNumber,
+  matchBreedCode,
+  plainEarTag
+} from '@defra/lis-species-cattle'
 import { differenceInCalendarDays, isValid, parse } from 'date-fns'
 import Joi from 'joi'
 
 import { DATE_FORMAT, toUkDate } from '#server/common/helpers/calendar-date.js'
-import { plainEarTag } from '#server/common/helpers/ear-tag.js'
-import {
-  answer,
-  earTagNumber,
-  isTooLongEarTagNumber,
-  REQUIRED,
-  TOO_LONG
-} from './answer.js'
+import { answer, earTagNumber, REQUIRED, TOO_LONG } from './answer.js'
 
 const OVER_DEADLINE = 'calf.overDeadline'
 const BIRTH_REPORTING_DEADLINE_DAYS = 27
 const DATE_PARTS = 3
 const YEAR_DIGITS = 4
-
-/**
- * Each cattle breed as an item of the breed autocomplete: it shows
- * "Name (CODE)" and submits the code.
- * @type {{ value: string, text: string }[]}
- */
-export const breedOptions = Object.entries(breeds).map(([code, name]) => ({
-  value: code,
-  text: `${name} (${code})`
-}))
-
-// The longest a breed may be as typed: longer than any breed's name and code
-const MAX_BREED_LENGTH = 50
-
-/**
- * @param {string} breed - a breed's code, name, or both, as typed
- * @returns {string} what it is matched by: any case and spacing, any
- *   apostrophe, and an "X" that ends the name for "Cross"
- */
-function breedKey(breed) {
-  return breed
-    .toLowerCase()
-    .replaceAll(/[‘’]/g, "'")
-    .replace('(', ' (')
-    .replaceAll(/\s+/g, ' ')
-    .trim()
-    .replace(/ x(?= \(|$)/, ' cross')
-}
-
-// Each breed's code by what may be typed for it: its code, its name, or
-// both as the breed list shows them
-const breedCodes = new Map(
-  Object.entries(breeds).flatMap(([code, name]) => [
-    [breedKey(code), code],
-    [breedKey(name), code],
-    [breedKey(`${name} (${code})`), code]
-  ])
-)
-
-/**
- * @param {string} typed - a breed as typed
- * @returns {string | undefined} the code of the breed it names; undefined
- *   when it names none
- */
-export function breedCode(typed) {
-  return breedCodes.get(breedKey(typed))
-}
-
-/**
- * @param {string} breed - a breed's code, as it is saved, or what was typed
- * @returns {string} the breed as the breed list shows it; what was given
- *   when that is not a breed's code
- */
-export function breedText(breed) {
-  return breedOptions.find(({ value }) => value === breed)?.text ?? breed
-}
 
 /**
  * @template {{ earTagNumber: string, breed: string }} T
@@ -94,7 +37,7 @@ export function asHeld(answers) {
     earTagNumber: isTooLongEarTagNumber(typedEarTag)
       ? typedEarTag
       : plainEarTag(typedEarTag),
-    breed: breedCode(breed) ?? breed
+    breed: matchBreedCode(breed) ?? breed
   }
 }
 
@@ -106,8 +49,7 @@ export function asHeld(answers) {
  * @returns {string | Joi.ErrorReport} the value, for a breed's code
  */
 function knownBreed(value, helpers) {
-  // Not counting the spaces it is typed with beyond one between words
-  if (value.replaceAll(/\s+/g, ' ').length > MAX_BREED_LENGTH) {
+  if (isTooLongBreed(value)) {
     return helpers.message(TOO_LONG)
   }
 

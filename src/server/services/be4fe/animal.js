@@ -9,7 +9,7 @@ import {
   DATE_FORMAT,
   ISO_DATE_FORMAT
 } from '#server/common/helpers/calendar-date.js'
-import { plainEarTag } from '#server/common/helpers/ear-tag.js'
+import { plainEarTag } from '@defra/lis-species-cattle'
 import { submissions } from '#server/services/be4fe/client.js'
 
 /** @import Boom from '@hapi/boom' */

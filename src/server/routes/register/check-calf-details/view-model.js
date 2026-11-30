@@ -4,7 +4,7 @@ import { format, parse } from 'date-fns'
 import { DATE_FORMAT } from '#server/common/helpers/calendar-date.js'
 import { CHECK_PAGE, withReturnToCheck } from '../check-return.js'
 import { calfPagePath } from '../paths.js'
-import { breedText } from '#server/journeys/register/calf-details.js'
+import { breedListText } from '@defra/lis-species-cattle'
 
 /** @import { DraftAnimal } from '#server/services/be4fe/animal.js' */
 
@@ -95,7 +95,7 @@ function summaryRows(animal, changeHref) {
       href: calfDetailsHref,
       visuallyHiddenText: 'sex'
     }),
-    row('Breed', breedText(animal.breed), {
+    row('Breed', breedListText(animal.breed), {
       href: calfDetailsHref,
       visuallyHiddenText: 'breed'
     }),
