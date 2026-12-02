@@ -39,13 +39,13 @@ import { submissions } from '#server/services/be4fe/client.js'
  * @typedef {object} DataItem - one of a calf's answers, as the BE4FE holds it
  * @property {string} key - the answer's name: the DraftAnimal property
  * @property {string | null} value - null for an answer given as nothing
- * @property {string} type - STRING, DATE, INT, NUMBER or BOOL
+ * @property {string} type - STRING, DATEONLY, INT, NUMBER or BOOL
  */
 
 // Completing a calf is not built yet: every save leaves it a draft
 const DRAFT_STATUS = 'draft'
 const STRING_TYPE = 'STRING'
-const DATE_TYPE = 'DATE'
+const DATE_TYPE = 'DATEONLY'
 // The answers the BE4FE holds as other than text; every other one is text
 const ANSWER_TYPES = new Map([['dateOfBirth', DATE_TYPE]])
 

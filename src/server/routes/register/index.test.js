@@ -178,14 +178,14 @@ describe('register routes', () => {
   test('every route that takes a form takes an answer too long to show again as not given, but keeps whole an ear tag number, a breed or an answer that may be left out', () => {
     // Arrange
     const tooLong = 'a'.repeat(MAX_ECHO_LENGTH + 1)
-    const whole = [
+    const whole = new Set([
       'earTagNumber',
       'breed',
       'geneticDamEarTagNumber',
       'surrogateDamEarTagNumber',
       'sireEarTagNumber',
       'sireName'
-    ]
+    ])
     const forms = registeredRoutes().filter(
       ({ options }) => options.validate.payload
     )
@@ -203,7 +203,7 @@ describe('register routes', () => {
     // Assert
     expect(taken.length).toBeGreaterThan(0)
     expect(taken).toEqual(
-      taken.map(([field]) => [field, whole.includes(field) ? tooLong : ''])
+      taken.map(([field]) => [field, whole.has(field) ? tooLong : ''])
     )
   })
 
