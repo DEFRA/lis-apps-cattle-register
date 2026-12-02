@@ -16,7 +16,7 @@ const validAnswers = {
 
 const validItems = [
   { key: 'earTagNumber', value: 'UK123456301550', type: 'STRING' },
-  { key: 'dateOfBirth', value: '2026-11-01', type: 'DATE' },
+  { key: 'dateOfBirth', value: '2026-11-01', type: 'DATEONLY' },
   { key: 'sex', value: 'female', type: 'STRING' },
   { key: 'breed', value: 'AA', type: 'STRING' }
 ]
@@ -74,7 +74,7 @@ describe('CattleRegisterBe4FeAnimalClient', () => {
       vi.mocked(submissions.getAnimal).mockResolvedValueOnce({
         animalId: 'UK123456301550',
         status: 'draft',
-        data: [{ key: 'dateOfBirth', value: 'last week', type: 'DATE' }]
+        data: [{ key: 'dateOfBirth', value: 'last week', type: 'DATEONLY' }]
       })
 
       // Act
@@ -244,7 +244,7 @@ describe('CattleRegisterBe4FeAnimalClient', () => {
         expect.objectContaining({
           data: [
             { key: 'earTagNumber', value: 'UK123456301550', type: 'STRING' },
-            { key: 'dateOfBirth', value: '2028-02-29', type: 'DATE' }
+            { key: 'dateOfBirth', value: '2028-02-29', type: 'DATEONLY' }
           ]
         })
       )
