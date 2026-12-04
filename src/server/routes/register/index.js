@@ -1,5 +1,6 @@
 import Boom from '@hapi/boom'
 import Joi from 'joi'
+import { withErrorContext } from '@defra/lis-infra-ui-services/errors'
 
 import { REGISTER_ROUTE } from './paths.js'
 import { echoed } from './form-limits.js'
@@ -371,7 +372,9 @@ export const register = {
      * @param {Server} server - the Hapi server
      */
     register(server) {
-      server.route(routes)
+      // A failure on any of them, a failed send included, names what is
+      // unavailable
+      server.route(withErrorContext('Birth registrations', routes))
       // Its own routes only, and before the server's error pages
       server.ext('onPreResponse', redirectOnSaveConflict, {
         sandbox: 'plugin'
