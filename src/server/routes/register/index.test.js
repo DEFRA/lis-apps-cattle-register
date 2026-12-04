@@ -1,3 +1,5 @@
+import { ERROR_CONTEXT_PLUGIN_NAME } from '@defra/lis-infra-ui-services/errors'
+
 import { register } from './index.js'
 import { demandRegisterAccess } from './holding-access.js'
 import { redirectOnSaveConflict } from './save-conflict.js'
@@ -86,6 +88,26 @@ describe('register routes', () => {
     // Assert
     expect(routes.length).toBeGreaterThan(0)
     expect(pres).toEqual(routes.map(() => [demandRegisterAccess]))
+  })
+
+  test('every register route declares the Birth registrations context', () => {
+    // Arrange
+    const routes = registeredRoutes()
+
+    // Act
+    const contexts = routes.map(({ method, path, options }) => [
+      `${method} ${path}`,
+      options.plugins?.[ERROR_CONTEXT_PLUGIN_NAME]?.context
+    ])
+
+    // Assert
+    expect(routes.length).toBeGreaterThan(0)
+    expect(contexts).toEqual(
+      routes.map(({ method, path }) => [
+        `${method} ${path}`,
+        'Birth registrations'
+      ])
+    )
   })
 
   test("its redirect for a save the BE4FE turns away runs on the plugin's own routes", () => {

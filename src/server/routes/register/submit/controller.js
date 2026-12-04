@@ -66,7 +66,7 @@ export const submitRegistrationSubmitController = {
       return h.redirect(elsewhere)
     }
 
-    // A failure to send is the service's problem page; the BE4FE keeps the
+    // A failure to send is the currently unavailable page; the BE4FE keeps the
     // registration as it was, to send again.
     await submissionClient.submitRegistration({ cph, submissionId })
 
