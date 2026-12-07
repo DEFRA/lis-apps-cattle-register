@@ -46,7 +46,7 @@
     "@defra/cdp-metrics": "0.6.1",
     "@defra/hapi-secure-context": "0.4.2",
     "@defra/lis-hubs-infra-access": "^0.48.0",
-    "@defra/lis-hubs-infra-core": "^0.37.8",
+    "@defra/lis-hubs-infra-core": "^0.38.0",
     "@defra/lis-hubs-infra-registry": "^0.15.7",
     "@defra/lis-infra-ui-services": "^0.59.0",
     "@defra/lis-species-cattle": "0.13.5",
