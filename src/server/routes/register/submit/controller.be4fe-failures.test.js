@@ -30,7 +30,10 @@ function createUser() {
       {
         role: 'lis-role-cattle-register',
         cphs: '*',
-        permissions: ['lis-perm-cattle-register-write']
+        permissions: [
+          'lis-perm-cattle-register-read',
+          'lis-perm-cattle-register-write'
+        ]
       }
     ],
     serviceId: 'test-service'
