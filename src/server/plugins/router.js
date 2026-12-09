@@ -8,7 +8,7 @@ import { register } from '../routes/register/index.js'
 
 import { serveStaticFiles } from './serve-static-files.js'
 import { config } from '#config/config.js'
-import { moduleAccess } from '../../../module-access.js'
+import { permission } from '../../../module-access.js'
 
 const spokeAuth = createSpokeAuth({
   spokeId: 'cattle-register',
@@ -16,7 +16,7 @@ const spokeAuth = createSpokeAuth({
   port: config.get('port'),
   secret: config.get('auth.hubJwt.secret'),
   audience: config.get('auth.hubJwt.audience'),
-  moduleAccess
+  permission
 })
 
 export const router = {
