@@ -13,6 +13,14 @@ export function registerPath(cph) {
 
 /**
  * @param {string} cph
+ * @returns {string} the path of the holding's overview, the hub's own page
+ */
+export function holdingOverviewPath(cph) {
+  return `/holdings/${cph}`
+}
+
+/**
+ * @param {string} cph
  * @param {string} submissionId
  * @returns {string} the path of a submission: the list of its calves
  */

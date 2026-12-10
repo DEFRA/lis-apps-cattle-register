@@ -134,7 +134,7 @@ describe('calfDetailsController', () => {
       expect(h.view).toHaveBeenCalledWith(
         TEMPLATE,
         expect.objectContaining({
-          backLinkHref: '/holdings/10/081/1234/cattle'
+          backLinkHref: '/holdings/10/081/1234'
         })
       )
     })

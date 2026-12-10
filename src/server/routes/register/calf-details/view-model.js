@@ -1,4 +1,3 @@
-import { getMountPath } from '@defra/lis-hubs-infra-registry'
 import { breedListText, breedOptions } from '@defra/lis-species-cattle'
 
 import { format } from 'date-fns'
@@ -6,7 +5,12 @@ import { format } from 'date-fns'
 import { DATE_FORMAT, toUkDate } from '#server/common/helpers/calendar-date.js'
 import { backLinkPath, keepReturn } from '../check-return.js'
 import { echoed } from '../form-limits.js'
-import { calfPagePath, submissionPath, newCalfPath } from '../paths.js'
+import {
+  calfPagePath,
+  holdingOverviewPath,
+  submissionPath,
+  newCalfPath
+} from '../paths.js'
 import { getMessage } from './messages.js'
 
 /** @import { CalfDetailsAnswers } from '#server/journeys/register/calf-details.js' */
@@ -65,9 +69,7 @@ export function buildViewModel({
     // reached from the list of calves.
     backLinkHref: backLinkPath(
       request,
-      isFirstCalf
-        ? getMountPath('cattle-home', 'holding', { cph })
-        : submissionPath(cph, submissionId)
+      isFirstCalf ? holdingOverviewPath(cph) : submissionPath(cph, submissionId)
     ),
     formAction: animalId
       ? keepReturn(

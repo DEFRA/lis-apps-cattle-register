@@ -86,7 +86,7 @@ describe('buildViewModel()', () => {
     expect(result).toMatchObject({
       pageTitle: 'Calf details',
       heading: 'Calf details',
-      backLinkHref: '/holdings/10/081/1234/cattle',
+      backLinkHref: '/holdings/10/081/1234',
       formAction:
         '/holdings/10/081/1234/cattle/register/7ZK-M3Q-A9D/calves/UK123456301550/calf-details',
       values: { ...values, breed: 'Aberdeen Angus (AA)' },
