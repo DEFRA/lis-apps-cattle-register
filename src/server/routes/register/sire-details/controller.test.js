@@ -193,6 +193,28 @@ describe('sireDetailsController', () => {
       expect(result).toBe('redirected')
     })
 
+    test('it saves the sire ear tag number in capitals with no spaces', async () => {
+      // Arrange
+      const request = {
+        params: { cph: CPH, ...CALF },
+        payload: { sireEarTagNumber: 'uk 123456 701300', sireName: 'Duke' }
+      }
+      const h = toolkit()
+
+      // Act
+      await sireDetailsSubmitController.handler(request, h)
+
+      // Assert
+      expect(mocks.saveAnimal).toHaveBeenCalledWith({
+        ...CALF,
+        values: {
+          ...animal,
+          sireEarTagNumber: 'UK123456701300',
+          sireName: 'Duke'
+        }
+      })
+    })
+
     test('it shows the page again with what was typed for an answer that is too long, saving nothing', async () => {
       // Arrange
       const sireName = 'D'.repeat(201)

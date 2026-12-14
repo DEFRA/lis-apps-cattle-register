@@ -297,7 +297,47 @@ describe('CattleRegisterBe4FeAnimalClient', () => {
     })
   })
 
+  describe('getAnimal() with a spaced lower case id', () => {
+    test('it asks for the calf under its ear tag number in plain form', async () => {
+      // Arrange
+      vi.mocked(submissions.getAnimal).mockResolvedValueOnce({ data: [] })
+
+      // Act
+      await client.getAnimal({
+        cph: '10/081/1234',
+        submissionId: '7ZK-M3Q-A9D',
+        animalId: 'uk 123456 301550'
+      })
+
+      // Assert
+      expect(submissions.getAnimal).toHaveBeenCalledWith({
+        cph: '10/081/1234',
+        submissionId: '7ZK-M3Q-A9D',
+        animalId: 'UK123456301550'
+      })
+    })
+  })
+
   describe('removeAnimal()', () => {
+    test('it takes out the calf under its ear tag number in plain form', async () => {
+      // Arrange
+      vi.mocked(submissions.removeAnimal).mockResolvedValueOnce(undefined)
+
+      // Act
+      await client.removeAnimal({
+        cph: '10/081/1234',
+        submissionId: '7ZK-M3Q-A9D',
+        animalId: 'uk 123456 301550'
+      })
+
+      // Assert
+      expect(submissions.removeAnimal).toHaveBeenCalledWith({
+        cph: '10/081/1234',
+        submissionId: '7ZK-M3Q-A9D',
+        animalId: 'UK123456301550'
+      })
+    })
+
     test('it takes the calf out of the submission', async () => {
       // Arrange
       vi.mocked(submissions.removeAnimal).mockResolvedValueOnce(undefined)
@@ -388,6 +428,49 @@ describe('CattleRegisterBe4FeAnimalClient', () => {
         expect(result).toEqual({ animalId: 'UK123456301550' })
       }
     )
+
+    test('it saves a calf with no ear tag number under its lower case id in plain form', async () => {
+      // Arrange
+      vi.mocked(submissions.saveAnimal).mockResolvedValueOnce(undefined)
+
+      // Act
+      const result = await client.saveAnimal({
+        cph: '10/081/1234',
+        submissionId: '7ZK-M3Q-A9D',
+        animalId: 'uk 123456 301550',
+        values: { ...spacedAnswers, earTagNumber: '' }
+      })
+
+      // Assert
+      expect(submissions.saveAnimal).toHaveBeenCalledWith(
+        expect.objectContaining({
+          animalId: 'UK123456301550',
+          previousAnimalId: 'UK123456301550'
+        })
+      )
+      expect(result).toEqual({ animalId: 'UK123456301550' })
+    })
+
+    test('it gives the previous id in plain form', async () => {
+      // Arrange
+      vi.mocked(submissions.saveAnimal).mockResolvedValueOnce(undefined)
+
+      // Act
+      await client.saveAnimal({
+        cph: '10/081/1234',
+        submissionId: '7ZK-M3Q-A9D',
+        animalId: 'uk 123456 301551',
+        values: spacedAnswers
+      })
+
+      // Assert
+      expect(submissions.saveAnimal).toHaveBeenCalledWith(
+        expect.objectContaining({
+          animalId: 'UK123456301550',
+          previousAnimalId: 'UK123456301551'
+        })
+      )
+    })
 
     test('it saves a calf whose ear tag number is in lower case under the number in capitals', async () => {
       // Arrange

@@ -110,7 +110,7 @@ export async function getAnimal({ cph, submissionId, animalId }) {
   const { data } = await submissions.getAnimal({
     cph,
     submissionId,
-    animalId
+    animalId: animalId && plainEarTag(animalId)
   })
 
   return fromDataItems(data)
@@ -128,15 +128,16 @@ export async function getAnimal({ cph, submissionId, animalId }) {
  * @returns {Promise<{ animalId: string }>} the calf's id once saved
  */
 export async function saveAnimal({ cph, submissionId, animalId, values }) {
+  const previousAnimalId = animalId && plainEarTag(animalId)
   const savedId = values.earTagNumber
     ? plainEarTag(values.earTagNumber)
-    : animalId
+    : previousAnimalId
 
   await submissions.saveAnimal({
     cph,
     submissionId,
     animalId: savedId,
-    previousAnimalId: animalId,
+    previousAnimalId,
     status: DRAFT_STATUS,
     data: toDataItems(values)
   })
@@ -152,5 +153,9 @@ export async function saveAnimal({ cph, submissionId, animalId, values }) {
  * @returns {Promise<void>}
  */
 export async function removeAnimal({ cph, submissionId, animalId }) {
-  await submissions.removeAnimal({ cph, submissionId, animalId })
+  await submissions.removeAnimal({
+    cph,
+    submissionId,
+    animalId: animalId && plainEarTag(animalId)
+  })
 }
