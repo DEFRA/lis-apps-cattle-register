@@ -181,7 +181,7 @@ describe('surrogateDamController', () => {
       expect(result).toBe('redirected')
     })
 
-    test("it saves the surrogate dam's ear tag number as the holding's animal has it, and the genetic dam's as typed", async () => {
+    test("it saves the surrogate dam's ear tag number as the holding's animal has it, and the genetic dam's in capitals with no spaces", async () => {
       // Arrange
       const request = {
         params: { cph: CPH, ...CALF },
@@ -205,7 +205,7 @@ describe('surrogateDamController', () => {
         ...CALF,
         values: {
           ...animal,
-          geneticDamEarTagNumber: 'uk 123456 501100',
+          geneticDamEarTagNumber: 'UK123456501100',
           surrogateDamEarTagNumber: 'UK200000000007'
         }
       })
@@ -333,6 +333,33 @@ describe('surrogateDamController', () => {
               href: '#surrogateDamEarTagNumber'
             }
           ]
+        })
+      )
+      expect(response.code).toHaveBeenCalledWith(400)
+    })
+
+    test('it shows the page again with the genetic dam as typed, saving nothing', async () => {
+      // Arrange
+      const request = {
+        params: { cph: CPH, ...CALF },
+        payload: {
+          geneticDamEarTagNumber: 'uk 123456 501100',
+          surrogateDamEarTagNumber: '9'.repeat(16)
+        }
+      }
+      const { h, response } = toolkit()
+
+      // Act
+      await surrogateDamSubmitController.handler(request, h)
+
+      // Assert
+      expect(mocks.saveAnimal).not.toHaveBeenCalled()
+      expect(h.view).toHaveBeenCalledWith(
+        TEMPLATE,
+        expect.objectContaining({
+          values: expect.objectContaining({
+            geneticDamEarTagNumber: 'uk 123456 501100'
+          })
         })
       )
       expect(response.code).toHaveBeenCalledWith(400)

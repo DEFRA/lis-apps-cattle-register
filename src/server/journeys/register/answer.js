@@ -1,4 +1,4 @@
-import { isTooLongEarTagNumber } from '@defra/lis-species-cattle'
+import { isTooLongEarTagNumber, plainEarTag } from '@defra/lis-species-cattle'
 import Joi from 'joi'
 
 export const REQUIRED = 'required'
@@ -46,8 +46,9 @@ function notTooLong(value, helpers) {
 
 /**
  * @returns {Joi.StringSchema} an ear tag number that may be left empty and
- *   is taken as typed, not looked up: anything, up to the length of an ear
- *   tag number, however it is spaced
+ *   is not looked up: anything, up to the length of an ear tag number,
+ *   however it is spaced or cased, and held in plain form (see
+ *   asHeldEarTag)
  */
 export function optionalEarTagNumber() {
   return Joi.string().trim().custom(notTooLong).allow(null).required()
@@ -66,4 +67,13 @@ export function earTagNumber(whichAnimal) {
       ? helpers.message(TOO_LONG)
       : whichAnimal(value, helpers)
   )
+}
+
+/**
+ * @param {string | null} value - an ear tag number as typed, once validated
+ * @returns {string | null} it in capitals with no spaces; an empty one is
+ *   left as it is
+ */
+export function asHeldEarTag(value) {
+  return value ? plainEarTag(value) : value
 }

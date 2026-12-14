@@ -4,6 +4,7 @@ import * as animalClient from '#server/services/be4fe/animal.js'
 import { pathAfterSave } from '../check-return.js'
 import { calfPagePath } from '../paths.js'
 import { blankAsNull, trimAnswers } from '@defra/lis-infra-ui-services/journey'
+import { asHeldEarTag } from '#server/journeys/register/answer.js'
 import { registration } from '#server/journeys/register/registration.js'
 import { buildViewModel, formValuesFrom } from './view-model.js'
 
@@ -83,7 +84,10 @@ export const sireDetailsSubmitController = {
         .code(statusCodes.badRequest)
     }
 
-    const saved = registration.withAnswers(PAGE, animal, values)
+    const saved = registration.withAnswers(PAGE, animal, {
+      ...values,
+      sireEarTagNumber: asHeldEarTag(values.sireEarTagNumber)
+    })
     await animalClient.saveAnimal({ ...calf, values: saved })
 
     return h.redirect(pathAfterSave(request, PAGE, saved))
