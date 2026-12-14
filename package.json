@@ -48,7 +48,7 @@
     "@defra/lis-hubs-infra-access": "^0.50.0",
     "@defra/lis-hubs-infra-core": "^0.40.0",
     "@defra/lis-hubs-infra-registry": "^0.17.0",
-    "@defra/lis-infra-ui-services": "^0.61.0",
+    "@defra/lis-infra-ui-services": "^0.64.0",
     "@defra/lis-species-cattle": "0.13.8",
     "@defra/lis-taxonomy-register": "0.10.15",
     "@hapi/boom": "10.0.1",

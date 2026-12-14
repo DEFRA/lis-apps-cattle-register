@@ -51,6 +51,28 @@ describe('CattleRegisterBe4FeDataClient', () => {
       expect(result).toEqual(['UK324537100001', 'UK324537100002'])
     })
 
+    test('it gives each ear tag in capitals with no spaces', async () => {
+      // Arrange
+      service.get.mockResolvedValueOnce(
+        response({
+          cph: '10/081/0015',
+          eartags: [
+            { eartag: 'uk 324537 100001' },
+            { eartag: 'UK324537100002' }
+          ]
+        })
+      )
+
+      // Act
+      const result = await client.getUnallocatedEarTags({
+        cph: '10/081/0015',
+        submissionId: '7ZK-M3Q-A9D'
+      })
+
+      // Assert
+      expect(result).toEqual(['UK324537100001', 'UK324537100002'])
+    })
+
     test('it returns no ear tags when the holding has none', async () => {
       // Arrange
       service.get.mockResolvedValueOnce(

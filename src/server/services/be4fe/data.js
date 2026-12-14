@@ -109,7 +109,7 @@ export async function getUnallocatedEarTags({ cph, submissionId }) {
       `${earTagsPath(cph)}/unallocated?submission-id=${encodeURIComponent(submissionId)}`
     )
 
-    return (payload.eartags ?? []).map(({ eartag }) => eartag)
+    return (payload.eartags ?? []).map(({ eartag }) => plainEarTag(eartag))
   } catch (error) {
     // Here the BE4FE answers bad request, not not found, for a submission
     // that is another holding's. Either way the page asked for is not one.

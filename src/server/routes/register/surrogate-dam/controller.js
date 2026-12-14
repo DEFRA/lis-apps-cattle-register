@@ -6,6 +6,7 @@ import { pathAfterSave } from '../check-return.js'
 import { calfPagePath } from '../paths.js'
 import { blankAsNull, trimAnswers } from '@defra/lis-infra-ui-services/journey'
 import { isTooLongEarTagNumber } from '@defra/lis-species-cattle'
+import { asHeldEarTag } from '#server/journeys/register/answer.js'
 import { registration } from '#server/journeys/register/registration.js'
 import { buildViewModel } from './view-model.js'
 
@@ -115,6 +116,7 @@ export const surrogateDamSubmitController = {
     // Saved as the holding's animal has it, however it was typed
     const saved = registration.withAnswers(PAGE, animal, {
       ...values,
+      geneticDamEarTagNumber: asHeldEarTag(values.geneticDamEarTagNumber),
       surrogateDamEarTagNumber: dam.earTagNumber
     })
     await animalClient.saveAnimal({ ...calf, values: saved })
