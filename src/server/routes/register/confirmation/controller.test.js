@@ -5,7 +5,7 @@ import { confirmationController } from './controller.js'
 vi.mock('#server/services/be4fe/submission.js')
 
 const SUBMISSION = { cph: '10/081/1234', submissionId: '7ZK-M3Q-A9D' }
-const CATTLE_ON_HOLDING_PATH = '/holdings/10/081/1234/cattle/animals'
+const CATTLE_ON_HOLDING_PATH = '/holdings/10/081/1234/cattle'
 
 const mocks = {
   getSubmission: vi.mocked(submissionClient.getSubmission)
