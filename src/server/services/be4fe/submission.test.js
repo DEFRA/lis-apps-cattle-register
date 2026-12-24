@@ -26,29 +26,10 @@ describe('CattleRegisterBe4FeSubmissionClient', () => {
     vi.resetAllMocks()
   })
 
-  describe('startRegistration()', () => {
-    test("it starts the holding's registration", async () => {
+  describe('getDraftRegistration()', () => {
+    test("it gives the draft's id, created date and number of calves", async () => {
       // Arrange
-      vi.mocked(submissions.startSubmission).mockResolvedValueOnce(
-        submission([])
-      )
-
-      // Act
-      const result = await client.startRegistration({ cph: '10/081/0001' })
-
-      // Assert
-      expect(submissions.startSubmission).toHaveBeenCalledWith({
-        cph: '10/081/0001'
-      })
-      expect(result).toEqual({
-        submissionId: '7ZK-M3Q-A9D',
-        animalId: undefined
-      })
-    })
-
-    test("it continues the holding's registration with its first calf", async () => {
-      // Arrange
-      vi.mocked(submissions.startSubmission).mockResolvedValueOnce(
+      vi.mocked(submissions.getDraft).mockResolvedValueOnce(
         submission([
           { animalId: 'UK123456301550', status: 'draft' },
           { animalId: 'UK123456301551', status: 'draft' }
@@ -56,13 +37,42 @@ describe('CattleRegisterBe4FeSubmissionClient', () => {
       )
 
       // Act
-      const result = await client.startRegistration({ cph: '10/081/0002' })
+      const result = await client.getDraftRegistration({ cph: '10/081/0001' })
 
       // Assert
+      expect(submissions.getDraft).toHaveBeenCalledWith({ cph: '10/081/0001' })
       expect(result).toEqual({
         submissionId: '7ZK-M3Q-A9D',
-        animalId: 'UK123456301550'
+        createdDate: '2026-11-01T09:00:00Z',
+        calfCount: 2
       })
+    })
+
+    test('it gives null for a holding with no draft', async () => {
+      // Arrange
+      vi.mocked(submissions.getDraft).mockResolvedValueOnce(null)
+
+      // Act
+      const result = await client.getDraftRegistration({ cph: '10/081/0001' })
+
+      // Assert
+      expect(result).toBeNull()
+    })
+  })
+
+  describe('startNewRegistration()', () => {
+    test('it replaces the draft and gives the new id', async () => {
+      // Arrange
+      vi.mocked(submissions.replaceDraft).mockResolvedValueOnce(submission([]))
+
+      // Act
+      const result = await client.startNewRegistration({ cph: '10/081/0001' })
+
+      // Assert
+      expect(submissions.replaceDraft).toHaveBeenCalledWith({
+        cph: '10/081/0001'
+      })
+      expect(result).toEqual({ submissionId: '7ZK-M3Q-A9D' })
     })
   })
 

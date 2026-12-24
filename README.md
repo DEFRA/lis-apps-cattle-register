@@ -45,7 +45,7 @@ All journey routes sit under `/holdings/{cph*3}/cattle/register`.
 
 | Path                                                   | Purpose                                                     |
 | ------------------------------------------------------ | ----------------------------------------------------------- |
-| `/`                                                    | Start, or resume, the holding's registration                |
+| `/`                                                    | Start a registration, or continue the draft                 |
 | `/{submissionId}`                                      | Calves in the registration (ear tag list)                   |
 | `/{submissionId}/calves/calf-details`                  | Add a calf                                                  |
 | `/{submissionId}/calves/{animalId}/calf-details`       | Change a calf's details                                     |
