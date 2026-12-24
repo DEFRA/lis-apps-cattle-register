@@ -1,5 +1,9 @@
+import { load } from 'cheerio'
 import { ERROR_CONTEXT_PLUGIN_NAME } from '@defra/lis-infra-ui-services/errors'
 
+import { spokeAuth } from '#test-helpers/spoke-auth.js'
+import { createServer } from '#server/server.js'
+import * as submissionClient from '#server/services/be4fe/submission.js'
 import { register } from './index.js'
 import { demandRegisterAccess } from './holding-access.js'
 import { redirectOnSaveConflict } from './save-conflict.js'
@@ -250,6 +254,117 @@ describe('register routes', () => {
           ])
         )
       }))
+    )
+  })
+})
+
+describe('the entry address', () => {
+  const user = {
+    sub: 'test-user',
+    statements: [
+      {
+        role: 'lis-role-cattle-register',
+        cphs: '*',
+        permissions: [
+          'lis-perm-cattle-register-read',
+          'lis-perm-cattle-register-write'
+        ]
+      }
+    ]
+  }
+  const csrfToken = 'csrf-token'
+  let server
+
+  beforeAll(async () => {
+    server = await createServer()
+    await server.initialize()
+  })
+
+  afterAll(async () => {
+    await server.stop({ timeout: 0 })
+  })
+
+  /**
+   * @param {string} cph
+   * @returns {object} the request that continues the draft of the holding
+   */
+  function continueDraft(cph) {
+    return {
+      method: 'POST',
+      url: `/holdings/${cph}/cattle/register`,
+      auth: spokeAuth(user),
+      headers: {
+        'sec-fetch-site': 'same-origin',
+        'x-lis-csrf-token': csrfToken
+      },
+      payload: { _csrf: csrfToken, startOrContinue: 'continue' }
+    }
+  }
+
+  test('it serves POST on the entry address behind the access check', async () => {
+    // Arrange
+    vi.mocked(submissionClient.getDraftRegistration).mockResolvedValueOnce({
+      submissionId: '7ZK-M3Q-A9D',
+      createdDate: '2026-11-13T10:00:00Z',
+      calfCount: 1
+    })
+
+    // Act
+    const { statusCode, headers } = await server.inject(
+      continueDraft('10/081/1234')
+    )
+
+    // Assert
+    expect(routeAt('POST', '/register').options.pre).toEqual([
+      { method: demandRegisterAccess }
+    ])
+    expect(statusCode).toBe(302)
+    expect(headers.location).toBe(
+      '/holdings/10/081/1234/cattle/register/7ZK-M3Q-A9D'
+    )
+  })
+
+  test('it answers 404 to a POST with a CPH that is not one', async () => {
+    // Act
+    const { statusCode } = await server.inject(continueDraft('10/81/1234'))
+
+    // Assert
+    expect(statusCode).toBe(404)
+    expect(submissionClient.getDraftRegistration).not.toHaveBeenCalled()
+  })
+
+  test('it asks whether to start again or continue a draft with a calf', async () => {
+    // Arrange
+    vi.mocked(submissionClient.getDraftRegistration).mockResolvedValueOnce({
+      submissionId: '7ZK-M3Q-A9D',
+      createdDate: '2026-11-13T10:00:00Z',
+      calfCount: 1
+    })
+
+    // Act
+    const { statusCode, payload } = await server.inject({
+      method: 'GET',
+      url: '/holdings/10/081/1234/cattle/register',
+      auth: spokeAuth(user)
+    })
+
+    // Assert
+    const $ = load(payload)
+    const radios = $('input[type="radio"][name="startOrContinue"]')
+    expect(statusCode).toBe(200)
+    expect($('legend h1').text().trim()).toBe(
+      'Start or continue birth registration'
+    )
+    expect($('#startOrContinue-hint').text().trim()).toBe(
+      'If you start a new registration, your previous draft will be deleted.'
+    )
+    expect(radios.toArray().map((radio) => $(radio).val())).toEqual([
+      'new',
+      'continue'
+    ])
+    expect(radios.filter('[checked]')).toHaveLength(0)
+    expect($('#startOrContinue-2-item-hint').text().trim()).toBe(
+      'Date started: 13 Nov 2026'
     )
   })
 })

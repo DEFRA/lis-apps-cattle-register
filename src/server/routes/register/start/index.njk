@@ -1,0 +1,60 @@
+{% extends 'layouts/page.njk' %}
+
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "form/macro.njk" import lisForm with context %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: backLinkHref
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {% if errorList.length %}
+        {{ govukErrorSummary({
+          titleText: "There is a problem",
+          errorList: errorList
+        }) }}
+      {% endif %}
+
+      {% call lisForm({ action: formAction }) %}
+        {{ govukRadios({
+          idPrefix: "startOrContinue",
+          name: "startOrContinue",
+          fieldset: {
+            legend: {
+              text: heading,
+              isPageHeading: true,
+              classes: "govuk-fieldset__legend--l"
+            }
+          },
+          hint: {
+            text: notice
+          },
+          errorMessage: fieldErrors.startOrContinue,
+          items: [
+            {
+              value: "new",
+              text: startNewLabel,
+              checked: values.startOrContinue == "new"
+            },
+            {
+              value: "continue",
+              text: continueLabel,
+              hint: { text: dateStartedHint },
+              checked: values.startOrContinue == "continue"
+            }
+          ]
+        }) }}
+
+        {{ govukButton({
+          text: "Continue",
+          preventDoubleClick: true
+        }) }}
+      {% endcall %}
+    </div>
+  </div>
+{% endblock %}

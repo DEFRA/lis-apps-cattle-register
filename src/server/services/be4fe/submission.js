@@ -5,17 +5,33 @@ import { submissions } from '#server/services/be4fe/client.js'
 export { SUBMITTED_STATUS } from '@defra/lis-hubs-infra-core'
 
 /**
- * Starts the holding's registration, or continues the one it has not
- * submitted.
  * @param {{ cph: string }} holding
- * @returns {Promise<{ submissionId: string, animalId?: string }>} the
- *   registration and its first calf, to continue with; a registration with
- *   no calf yet has no animalId
+ * @returns {Promise<{ submissionId: string, createdDate: string, calfCount: number } | null>}
+ *   the registration the user has not sent, or null when there is none
  */
-export async function startRegistration({ cph }) {
-  const { submissionId, animals } = await submissions.startSubmission({ cph })
+export async function getDraftRegistration({ cph }) {
+  const draft = await submissions.getDraft({ cph })
 
-  return { submissionId, animalId: animals[0]?.animalId }
+  if (!draft) {
+    return null
+  }
+
+  return {
+    submissionId: draft.submissionId,
+    createdDate: draft.createdDate,
+    calfCount: draft.animals.length
+  }
+}
+
+/**
+ * Starts an empty registration, deleting the one the user has not sent.
+ * @param {{ cph: string }} holding
+ * @returns {Promise<{ submissionId: string }>} the new registration
+ */
+export async function startNewRegistration({ cph }) {
+  const { submissionId } = await submissions.replaceDraft({ cph })
+
+  return { submissionId }
 }
 
 /**

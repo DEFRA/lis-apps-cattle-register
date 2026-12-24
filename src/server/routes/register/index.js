@@ -6,7 +6,10 @@ import { REGISTER_ROUTE } from './paths.js'
 import { echoed } from './form-limits.js'
 import { demandRegisterAccess } from './holding-access.js'
 import { redirectOnSaveConflict } from './save-conflict.js'
-import { startRegistrationController } from './start/controller.js'
+import {
+  startRegistrationController,
+  startRegistrationSubmitController
+} from './start/controller.js'
 import {
   calfDetailsController,
   calfDetailsSubmitController
@@ -106,6 +109,10 @@ const formField = Joi.string().allow('').default('').custom(echoed)
 // whole, so its page can say it is too long rather than take it as not given
 const wholeFormField = Joi.string().allow('').default('')
 
+const startOrContinuePayload = Joi.object({
+  startOrContinue: formField
+}).options({ stripUnknown: true })
+
 const calfDetailsPayload = Joi.object({
   earTagNumber: wholeFormField,
   dateOfBirth: formField,
@@ -168,6 +175,18 @@ const routes = [
     ...startRegistrationController,
     options: {
       validate: holdingParams,
+      pre: [{ method: demandRegisterAccess }]
+    }
+  },
+  {
+    method: 'POST',
+    path: REGISTER_ROUTE,
+    ...startRegistrationSubmitController,
+    options: {
+      validate: {
+        ...holdingParams,
+        payload: startOrContinuePayload
+      },
       pre: [{ method: demandRegisterAccess }]
     }
   },
