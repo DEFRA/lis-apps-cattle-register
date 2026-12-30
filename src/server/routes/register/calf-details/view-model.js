@@ -1,4 +1,4 @@
-import { messageCode } from '@defra/lis-infra-ui-services/copy'
+import { errorMessages } from '@defra/lis-infra-ui-services/copy'
 import { breedListText, breedOptions } from '@defra/lis-species-cattle'
 
 import { format } from 'date-fns'
@@ -77,16 +77,10 @@ export function buildViewModel({
   // A warning is shown as an error is, so that it is not missed; its page
   // can be continued from as it is.
   const problems = [...errors, ...warnings]
-  const messages = problems.map(({ field, code }) => ({
-    field,
-    text: copy(messageCode(MESSAGE_CODES, field, code))
-  }))
-  const errorList = messages.map(({ field, text }) => ({
-    text,
-    href: `#${field}`
-  }))
-  const fieldErrors = Object.fromEntries(
-    messages.map(({ field, text }) => [field, { text }])
+  const { errorList, fieldErrors } = errorMessages(
+    copy,
+    MESSAGE_CODES,
+    problems
   )
 
   return {

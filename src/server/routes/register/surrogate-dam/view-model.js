@@ -1,4 +1,4 @@
-import { messageCode } from '@defra/lis-infra-ui-services/copy'
+import { errorMessages } from '@defra/lis-infra-ui-services/copy'
 import { formatEarTag } from '@defra/lis-infra-ui-services/nunjucks/filters'
 
 import { copy } from '#server/copy/index.js'
@@ -41,17 +41,7 @@ export function buildViewModel({
   errors = []
 }) {
   const { cph, submissionId, animalId } = request.params
-  const messages = errors.map(({ field, code }) => ({
-    field,
-    text: copy(messageCode(MESSAGE_CODES, field, code))
-  }))
-  const errorList = messages.map(({ field, text }) => ({
-    text,
-    href: `#${field}`
-  }))
-  const fieldErrors = Object.fromEntries(
-    messages.map(({ field, text }) => [field, { text }])
-  )
+  const { errorList, fieldErrors } = errorMessages(copy, MESSAGE_CODES, errors)
 
   return {
     // LRS-2006 Error: {title}
