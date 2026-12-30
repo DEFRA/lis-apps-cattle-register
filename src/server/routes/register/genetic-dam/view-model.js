@@ -6,19 +6,7 @@ import { backLinkPath, keepReturn } from '../check-return.js'
 import { echoed } from '../form-limits.js'
 import { calfPagePath } from '../paths.js'
 
-const PAGE_TITLE = copy('LRS-2037') // LRS-2037 Genetic dam details
-
-const MESSAGE_CODES = {
-  geneticDamEarTagNumber: {
-    required: 'LRS-2038', // LRS-2038 Enter the ear tag number of the genetic dam
-    tooLong: 'LRS-2039', // LRS-2039 Genetic dam ear tag number must be 15 characters or fewer
-    notOnHolding: 'LRS-2040', // LRS-2040 Enter the ear tag number of a dam on this holding
-    under15Months: 'LRS-2041', // LRS-2041 The genetic dam appears to be under 15-months old
-    over20Years: 'LRS-2042', // LRS-2042 The genetic dam appears to be over 20 years old
-    calvedIn240Days: 'LRS-2043', // LRS-2043 The dam appears to have given birth in the past 240 days.
-    twoCalvesIn240Days: 'LRS-2044' // LRS-2044 The dam appears to have given birth to two or more calves within the...
-  }
-}
+const PAGE_TITLE = copy('cattle.register.title.geneticDam')
 
 /**
  * @param {object} options
@@ -37,12 +25,15 @@ export function buildViewModel({
   errors = []
 }) {
   const { cph, submissionId, animalId } = request.params
-  const { errorList, fieldErrors } = errorMessages(copy, MESSAGE_CODES, errors)
+  const { errorList, fieldErrors } = errorMessages(
+    copy,
+    'cattle.register.error',
+    errors
+  )
 
   return {
-    // LRS-2006 Error: {title}
     pageTitle: errors.length
-      ? copy('LRS-2006', { title: PAGE_TITLE })
+      ? copy('cattle.register.title.errorPrefix', { title: PAGE_TITLE })
       : PAGE_TITLE,
     heading: PAGE_TITLE,
     calfEarTagNumber: formatEarTag(calfEarTagNumber),

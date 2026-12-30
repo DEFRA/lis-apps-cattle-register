@@ -16,30 +16,8 @@ import {
 
 /** @import { CalfDetailsAnswers } from '#server/journeys/register/calf-details.js' */
 
-const PAGE_TITLE = copy('LRS-2011') // LRS-2011 Calf details
+const PAGE_TITLE = copy('cattle.register.title.calfDetails')
 const FIELDS = ['earTagNumber', 'dateOfBirth', 'sex', 'breed']
-
-const MESSAGE_CODES = {
-  earTagNumber: {
-    required: 'LRS-2012', // LRS-2012 Enter the last 6 digits of the animal ear tag number you are registering
-    tooLong: 'LRS-2013', // LRS-2013 Animal ear tag number must be 15 characters or fewer
-    notAvailable: 'LRS-2014' // LRS-2014 Enter an ear tag number that is available on this holding
-  },
-  dateOfBirth: {
-    required: 'LRS-2015', // LRS-2015 Enter the date the animal was born
-    invalid: 'LRS-2016', // LRS-2016 Date of birth must be a real date, for example 01/05/2026
-    future: 'LRS-2017', // LRS-2017 Date of birth must be today or in the past
-    overDeadline: 'LRS-2018' // LRS-2018 Date of birth is over the 27-day deadline to report a calf birth. Check...
-  },
-  sex: {
-    required: 'LRS-2019' // LRS-2019 Select if the animal is male or female
-  },
-  breed: {
-    required: 'LRS-2020', // LRS-2020 Enter the animal breed or breed code
-    tooLong: 'LRS-2021', // LRS-2021 Breed must be 50 characters or fewer
-    unknown: 'LRS-2022' // LRS-2022 Enter the animal breed or breed code into the text box and select the...
-  }
-}
 
 /**
  * @param {object} answers
@@ -79,14 +57,13 @@ export function buildViewModel({
   const problems = [...errors, ...warnings]
   const { errorList, fieldErrors } = errorMessages(
     copy,
-    MESSAGE_CODES,
+    'cattle.register.error',
     problems
   )
 
   return {
-    // LRS-2006 Error: {title}
     pageTitle: problems.length
-      ? copy('LRS-2006', { title: PAGE_TITLE })
+      ? copy('cattle.register.title.errorPrefix', { title: PAGE_TITLE })
       : PAGE_TITLE,
     heading: PAGE_TITLE,
     // The first calf is where the registration starts; any other is

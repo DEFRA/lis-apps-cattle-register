@@ -1,15 +1,3 @@
-{# LRS-2008 Back
-   LRS-2009 There is a problem
-   LRS-2023 Animal ear tag number
-   LRS-2024 Start typing the last 6 digits of the ear tag number and select from the...
-   LRS-2025 Date of birth
-   LRS-2026 Select from the calendar or enter manually, for example 27/3/2026
-   LRS-2027 Sex of the calf
-   LRS-2028 Male
-   LRS-2029 Female
-   LRS-2030 Breed
-   LRS-2031 Start typing the breed or breed code and select from the list, or enter...
-   LRS-2010 Continue #}
 {% extends 'layouts/page.njk' %}
 
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
@@ -18,7 +6,7 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: copy('LRS-2008'),
+    text: "Back",
     href: backLinkHref
   }) }}
 {% endblock %}
@@ -28,7 +16,7 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: copy('LRS-2009'),
+          titleText: copy('cattle.register.heading.errorSummary'),
           errorList: errorList
         }) }}
       {% endif %}
@@ -44,11 +32,11 @@
           containerClasses: "app-autocomplete--width-20",
           value: values.earTagNumber,
           label: {
-            text: copy('LRS-2023'),
+            text: copy('cattle.register.label.earTagNumber'),
             classes: "govuk-label--m"
           },
           hint: {
-            text: copy('LRS-2024')
+            text: copy('cattle.register.hint.earTagNumber')
           },
           errorMessage: fieldErrors.earTagNumber,
           items: earTagItems,
@@ -61,11 +49,11 @@
           name: "dateOfBirth",
           value: values.dateOfBirth,
           label: {
-            text: copy('LRS-2025'),
+            text: copy('cattle.register.label.dateOfBirth'),
             classes: "govuk-label--m"
           },
           hint: {
-            text: copy('LRS-2026')
+            text: copy('cattle.register.hint.dateOfBirth')
           },
           errorMessage: fieldErrors.dateOfBirth,
           maxDate: maxDateOfBirth
@@ -77,14 +65,14 @@
           name: "sex",
           fieldset: {
             legend: {
-              text: copy('LRS-2027'),
+              text: copy('cattle.register.label.sex'),
               classes: "govuk-fieldset__legend--m"
             }
           },
           errorMessage: fieldErrors.sex,
           items: [
-            { value: "male", text: copy('LRS-2028'), checked: values.sex == "male" },
-            { value: "female", text: copy('LRS-2029'), checked: values.sex == "female" }
+            { value: "male", text: "Male", checked: values.sex == "male" },
+            { value: "female", text: "Female", checked: values.sex == "female" }
           ]
         }) }}
 
@@ -95,11 +83,11 @@
           containerClasses: "app-autocomplete--width-20",
           value: values.breed,
           label: {
-            text: copy('LRS-2030'),
+            text: copy('cattle.register.label.breed'),
             classes: "govuk-label--m"
           },
           hint: {
-            text: copy('LRS-2031')
+            text: copy('cattle.register.hint.breed')
           },
           errorMessage: fieldErrors.breed,
           items: breedItems,
@@ -111,7 +99,7 @@
         {% endif %}
 
         {{ govukButton({
-          text: copy('LRS-2010'),
+          text: "Continue",
           preventDoubleClick: true
         }) }}
       {% endcall %}

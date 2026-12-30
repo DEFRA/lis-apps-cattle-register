@@ -1,129 +1,122 @@
-// Data only: no imports and no functions. A code is never reused or renumbered.
-// This repo's block is LRS-2000 to LRS-2499.
+// Data only: no imports and no functions. Keys are cattle.register.<kind>.<field>[.<scenario>].
 export const en = {
-  'LRS-2000': 'Birth registrations',
-  'LRS-2001': 'Start or continue birth registration',
-  'LRS-2002':
+  'cattle.register.title.start': 'Start or continue birth registration',
+  'cattle.register.hint.startOrContinue':
     'If you start a new registration, your previous draft will be deleted.',
-  'LRS-2003': 'Start new registration',
-  'LRS-2004': 'Continue draft registration',
-  'LRS-2005': 'Date started: {date}',
-  'LRS-2006': 'Error: {title}',
-  'LRS-2007':
+  'cattle.register.hint.continueDraft': 'Date started: {date}',
+  'cattle.register.title.errorPrefix': 'Error: {title}',
+  'cattle.register.error.startOrContinue.required':
     'Select if you want to start a new registration or continue your draft registration',
-  'LRS-2008': 'Back',
-  'LRS-2009': 'There is a problem',
-  'LRS-2010': 'Continue',
-  'LRS-2011': 'Calf details',
+  'cattle.register.heading.errorSummary': 'There is a problem',
+  'cattle.register.title.calfDetails': 'Calf details',
   // The prototype's ear tag error, for an ear tag number that is not given
-  'LRS-2012':
+  'cattle.register.error.earTagNumber.required':
     'Enter the last 6 digits of the animal ear tag number you are registering',
-  'LRS-2013': 'Animal ear tag number must be 15 characters or fewer',
-  'LRS-2014': 'Enter an ear tag number that is available on this holding',
-  'LRS-2015': 'Enter the date the animal was born',
-  'LRS-2016': 'Date of birth must be a real date, for example 01/05/2026',
-  'LRS-2017': 'Date of birth must be today or in the past',
-  'LRS-2018':
+  'cattle.register.error.earTagNumber.tooLong':
+    'Animal ear tag number must be 15 characters or fewer',
+  'cattle.register.error.earTagNumber.notAvailable':
+    'Enter an ear tag number that is available on this holding',
+  'cattle.register.error.dateOfBirth.required':
+    'Enter the date the animal was born',
+  'cattle.register.error.dateOfBirth.invalid':
+    'Date of birth must be a real date, for example 01/05/2026',
+  'cattle.register.error.dateOfBirth.future':
+    'Date of birth must be today or in the past',
+  'cattle.register.error.dateOfBirth.overDeadline':
     'Date of birth is over the 27-day deadline to report a calf birth. Check the date, or select Continue to register the birth anyway.',
-  'LRS-2019': 'Select if the animal is male or female',
-  'LRS-2020': 'Enter the animal breed or breed code',
-  'LRS-2021': 'Breed must be 50 characters or fewer',
-  'LRS-2022':
+  'cattle.register.error.sex.required':
+    'Select if the animal is male or female',
+  'cattle.register.error.breed.required':
+    'Enter the animal breed or breed code',
+  'cattle.register.error.breed.tooLong': 'Breed must be 50 characters or fewer',
+  'cattle.register.error.breed.unknown':
     'Enter the animal breed or breed code into the text box and select the correct one from the suggested options',
-  'LRS-2023': 'Animal ear tag number',
-  'LRS-2024':
+  'cattle.register.label.earTagNumber': 'Animal ear tag number',
+  'cattle.register.hint.earTagNumber':
     'Start typing the last 6 digits of the ear tag number and select from the list',
-  'LRS-2025': 'Date of birth',
-  'LRS-2026':
+  'cattle.register.hint.surrogateDamEarTagNumber':
+    'Start typing the last 6 digits of the ear tag number and select from the list',
+  'cattle.register.label.dateOfBirth': 'Date of birth',
+  'cattle.register.hint.dateOfBirth':
     'Select from the calendar or enter manually, for example 27/3/2026',
-  'LRS-2027': 'Sex of the calf',
-  'LRS-2028': 'Male',
-  'LRS-2029': 'Female',
-  'LRS-2030': 'Breed',
-  'LRS-2031':
+  'cattle.register.label.sex': 'Sex of the calf',
+  'cattle.register.label.breed': 'Breed',
+  'cattle.register.hint.breed':
     'Start typing the breed or breed code and select from the list, or enter it in full',
-  'LRS-2032': 'Dam details',
-  'LRS-2033': 'Select if the calf was born via a genetic or surrogate dam',
-  'LRS-2034': 'Official animal ear tag number: {earTagNumber}',
-  'LRS-2035': 'Calf born via genetic dam',
-  'LRS-2036': 'Calf born via surrogate dam',
-  'LRS-2037': 'Genetic dam details',
-  'LRS-2038': 'Enter the ear tag number of the genetic dam',
-  'LRS-2039': 'Genetic dam ear tag number must be 15 characters or fewer',
-  'LRS-2040': 'Enter the ear tag number of a dam on this holding',
-  'LRS-2041': 'The genetic dam appears to be under 15-months old',
-  'LRS-2042': 'The genetic dam appears to be over 20 years old',
-  'LRS-2043': 'The dam appears to have given birth in the past 240 days.',
-  'LRS-2044':
+  'cattle.register.title.damDetails': 'Dam details',
+  'cattle.register.error.damType.required':
+    'Select if the calf was born via a genetic or surrogate dam',
+  'cattle.register.heading.calfCaption':
+    'Official animal ear tag number: {earTagNumber}',
+  'cattle.register.title.geneticDam': 'Genetic dam details',
+  'cattle.register.error.geneticDamEarTagNumber.required':
+    'Enter the ear tag number of the genetic dam',
+  'cattle.register.error.geneticDamEarTagNumber.tooLong':
+    'Genetic dam ear tag number must be 15 characters or fewer',
+  'cattle.register.error.geneticDamEarTagNumber.notOnHolding':
+    'Enter the ear tag number of a dam on this holding',
+  'cattle.register.error.geneticDamEarTagNumber.under15Months':
+    'The genetic dam appears to be under 15-months old',
+  'cattle.register.error.geneticDamEarTagNumber.over20Years':
+    'The genetic dam appears to be over 20 years old',
+  'cattle.register.error.geneticDamEarTagNumber.calvedIn240Days':
+    'The dam appears to have given birth in the past 240 days.',
+  'cattle.register.error.geneticDamEarTagNumber.twoCalvesIn240Days':
     'The dam appears to have given birth to two or more calves within the last 240 days.',
-  'LRS-2045': 'Genetic and surrogate dam details',
-  'LRS-2046': 'Genetic dam ear tag number must be 15 characters or fewer',
-  'LRS-2047': 'Enter the ear tag number of the surrogate dam',
-  'LRS-2048': 'Surrogate dam ear tag number must be 15 characters or fewer',
-  'LRS-2049': 'Enter the ear tag number of a dam on this holding',
-  'LRS-2050': 'The dam appears to be under 15-months old',
-  'LRS-2051': 'The surrogate dam appears to be over 20 years old',
-  'LRS-2052': 'The dam appears to have given birth in the past 240 days.',
-  'LRS-2053':
+  'cattle.register.title.surrogateDam': 'Genetic and surrogate dam details',
+  'cattle.register.error.surrogateDamEarTagNumber.required':
+    'Enter the ear tag number of the surrogate dam',
+  'cattle.register.error.surrogateDamEarTagNumber.tooLong':
+    'Surrogate dam ear tag number must be 15 characters or fewer',
+  'cattle.register.error.surrogateDamEarTagNumber.notOnHolding':
+    'Enter the ear tag number of a dam on this holding',
+  'cattle.register.error.surrogateDamEarTagNumber.under15Months':
+    'The dam appears to be under 15-months old',
+  'cattle.register.error.surrogateDamEarTagNumber.over20Years':
+    'The surrogate dam appears to be over 20 years old',
+  'cattle.register.error.surrogateDamEarTagNumber.calvedIn240Days':
+    'The dam appears to have given birth in the past 240 days.',
+  'cattle.register.error.surrogateDamEarTagNumber.twoCalvesIn240Days':
     'The dam appears to have already given birth to two or more calves within the last 240 days.',
-  'LRS-2054':
+  'cattle.register.error.surrogateDamEarTagNumber.sameAsGeneticDam':
     'The genetic dam and surrogate dam ear tag numbers cannot be the same',
-  'LRS-2055': 'Genetic dam ear tag number (optional)',
-  'LRS-2056': 'Surrogate dam ear tag number',
-  'LRS-2057': 'Sire details',
-  'LRS-2058': 'Sire ear tag number must be 15 characters or fewer',
-  'LRS-2059': 'Sire name must be 200 characters or fewer',
-  'LRS-2060': 'Sire ear tag number (optional)',
-  'LRS-2061': 'Sire name (optional)',
-  'LRS-2062': 'Check calf details',
-  'LRS-2063': 'Not provided',
-  'LRS-2064': 'Genetic',
-  'LRS-2065': 'Surrogate',
-  'LRS-2066': 'Change',
-  'LRS-2067': 'Genetic dam ear tag number',
-  'LRS-2068': 'genetic dam ear tag number',
-  'LRS-2069': 'surrogate dam ear tag number',
-  'LRS-2070': 'ear tag number',
-  'LRS-2071': 'date of birth',
-  'LRS-2072': 'Sex',
-  'LRS-2073': 'sex',
-  'LRS-2074': 'breed',
-  'LRS-2075': 'Dam type',
-  'LRS-2076': 'dam type',
-  'LRS-2077': 'Sire ear tag number',
-  'LRS-2078': 'sire ear tag number',
-  'LRS-2079': 'Sire name',
-  'LRS-2080': 'sire name',
-  'LRS-2081': 'Cancel birth registration',
-  'LRS-2082': 'Register new cattle births',
-  'LRS-2083': 'Select yes to add additional animals or no to continue',
-  'LRS-2084': 'Add at least one animal before continuing',
-  'LRS-2085':
+  'cattle.register.label.geneticDamEarTagNumber':
+    'Genetic dam ear tag number (optional)',
+  'cattle.register.label.surrogateDamEarTagNumber':
+    'Surrogate dam ear tag number',
+  'cattle.register.title.sireDetails': 'Sire details',
+  'cattle.register.error.sireEarTagNumber.tooLong':
+    'Sire ear tag number must be 15 characters or fewer',
+  'cattle.register.error.sireName.tooLong':
+    'Sire name must be 200 characters or fewer',
+  'cattle.register.label.sireEarTagNumber': 'Sire ear tag number (optional)',
+  'cattle.register.label.sireName': 'Sire name (optional)',
+  'cattle.register.title.checkCalfDetails': 'Check calf details',
+  'cattle.register.title.tagList': 'Register new cattle births',
+  'cattle.register.error.addAnother.required':
+    'Select yes to add additional animals or no to continue',
+  'cattle.register.error.addAnother.noCalves':
+    'Add at least one animal before continuing',
+  'cattle.register.error.addAnother.tooMany':
     'You can add up to {max} animals to one registration. Select no to continue',
-  'LRS-2086': 'Complete all required animal details before continuing',
-  'LRS-2087':
+  'cattle.register.error.calves.incomplete':
+    'Complete all required animal details before continuing',
+  'cattle.register.body.tagList':
     'Select the tag number from the list to update calf, dam and sire details. You can use the status indicator to check which animals are ready to send.',
-  'LRS-2088': 'Ready to send',
-  'LRS-2089': 'Incomplete',
-  'LRS-2090': 'Cattle births to register',
-  'LRS-2091': 'Tag number',
-  'LRS-2092': 'Status',
-  'LRS-2093': 'No calves have been added.',
-  'LRS-2094': 'Add more animals',
-  'LRS-2095':
+  'cattle.register.body.noCalves': 'No calves have been added.',
+  'cattle.register.label.addAnother': 'Add more animals',
+  'cattle.register.hint.addAnother':
     'You can add calves from different dams or siblings from a multiple birth.',
-  'LRS-2096': 'Yes',
-  'LRS-2097': 'No',
-  'LRS-2098': 'Are you sure you want to cancel this registration?',
-  'LRS-2099': 'Now send your cattle birth registration',
-  'LRS-2100':
+  'cattle.register.title.cancel':
+    'Are you sure you want to cancel this registration?',
+  'cattle.register.title.submit': 'Now send your cattle birth registration',
+  'cattle.register.body.submit':
     'By sending this cattle birth registration you are confirming that, to the best of your knowledge, the details you are providing are correct.',
-  'LRS-2101': 'Accept and send',
-  'LRS-2102':
+  'cattle.register.title.confirmation':
     '{count, plural, one {{count} calf birth registered} other {{count} cattle births registered}}',
-  'LRS-2103': 'You will receive a confirmation email.',
-  'LRS-2104': 'What happens next',
-  'LRS-2105':
-    'New registrations may take up to 24 hours to appear in your cattle on holding list. You will receive a notification if your registrations are successful or we need further information.',
-  'LRS-2106': 'Return to the homepage'
+  'cattle.register.body.confirmationEmail':
+    'You will receive a confirmation email.',
+  'cattle.register.heading.whatHappensNext': 'What happens next',
+  'cattle.register.body.whatHappensNext':
+    'New registrations may take up to 24 hours to appear in your cattle on holding list. You will receive a notification if your registrations are successful or we need further information.'
 }

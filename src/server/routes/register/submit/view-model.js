@@ -1,7 +1,7 @@
 import { copy } from '#server/copy/index.js'
 import { submissionPagePath, submissionPath } from '../paths.js'
 
-const PAGE_TITLE = copy('LRS-2099') // LRS-2099 Now send your cattle birth registration
+const PAGE_TITLE = copy('cattle.register.title.submit')
 export const SUBMIT_PAGE = 'submit'
 
 /**

@@ -87,7 +87,7 @@ describe('buildViewModel()', () => {
 
   test.each([
     ['an unknown code', { field: 'damType', code: 'unknown' }],
-    ['an unknown field', { field: 'sex', code: 'required' }],
+    ['an unknown field', { field: 'dam', code: 'required' }],
     ['an inherited property name', { field: 'damType', code: 'toString' }]
   ])('it throws for %s', (_description, unworded) => {
     // Arrange
@@ -109,7 +109,7 @@ describe('buildViewModel()', () => {
     // Assert
     expect(error).toBeInstanceOf(Error)
     expect(error.message).toBe(
-      `No message for ${unworded.field} ${unworded.code}`
+      `No copy for cattle.register.error.${unworded.field}.${unworded.code}`
     )
   })
 })

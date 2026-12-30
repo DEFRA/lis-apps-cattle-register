@@ -282,7 +282,7 @@ describe('buildViewModel()', () => {
     // Assert
     expect(error).toBeInstanceOf(Error)
     expect(error.message).toBe(
-      `No message for ${unworded.field} ${unworded.code}`
+      `No copy for cattle.register.error.${unworded.field}.${unworded.code}`
     )
   })
 })

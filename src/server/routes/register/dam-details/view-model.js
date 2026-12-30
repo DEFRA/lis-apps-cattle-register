@@ -5,13 +5,7 @@ import { copy } from '#server/copy/index.js'
 import { backLinkPath, keepReturn } from '../check-return.js'
 import { calfPagePath } from '../paths.js'
 
-const PAGE_TITLE = copy('LRS-2032') // LRS-2032 Dam details
-
-const MESSAGE_CODES = {
-  damType: {
-    required: 'LRS-2033' // LRS-2033 Select if the calf was born via a genetic or surrogate dam
-  }
-}
+const PAGE_TITLE = copy('cattle.register.title.damDetails')
 
 /**
  * @param {object} options
@@ -28,12 +22,15 @@ export function buildViewModel({
   errors = []
 }) {
   const { cph, submissionId, animalId } = request.params
-  const { errorList, fieldErrors } = errorMessages(copy, MESSAGE_CODES, errors)
+  const { errorList, fieldErrors } = errorMessages(
+    copy,
+    'cattle.register.error',
+    errors
+  )
 
   return {
-    // LRS-2006 Error: {title}
     pageTitle: errors.length
-      ? copy('LRS-2006', { title: PAGE_TITLE })
+      ? copy('cattle.register.title.errorPrefix', { title: PAGE_TITLE })
       : PAGE_TITLE,
     heading: PAGE_TITLE,
     calfEarTagNumber: formatEarTag(calfEarTagNumber),

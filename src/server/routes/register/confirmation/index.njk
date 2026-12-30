@@ -1,7 +1,3 @@
-{# LRS-2103 You will receive a confirmation email.
-   LRS-2104 What happens next
-   LRS-2105 New registrations may take up to 24 hours to appear in your cattle on...
-   LRS-2106 Return to the homepage #}
 {% extends 'layouts/page.njk' %}
 
 {% block content %}
@@ -11,16 +7,16 @@
         titleText: heading
       }) }}
 
-      <p class="govuk-body">{{ copy('LRS-2103') }}</p>
+      <p class="govuk-body">{{ copy('cattle.register.body.confirmationEmail') }}</p>
 
-      <h2 class="govuk-heading-m">{{ copy('LRS-2104') }}</h2>
+      <h2 class="govuk-heading-m">{{ copy('cattle.register.heading.whatHappensNext') }}</h2>
 
       <p class="govuk-body">
-        {{ copy('LRS-2105') }}
+        {{ copy('cattle.register.body.whatHappensNext') }}
       </p>
 
       {{ govukButton({
-        text: copy('LRS-2106'),
+        text: "Return to the homepage",
         href: homeHref
       }) }}
     </div>

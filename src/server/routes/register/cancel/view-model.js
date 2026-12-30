@@ -6,7 +6,7 @@ import { calfPagePath } from '../paths.js'
 
 /** @import { DraftAnimal } from '#server/services/be4fe/animal.js' */
 
-const PAGE_TITLE = copy('LRS-2098') // LRS-2098 Are you sure you want to cancel this registration?
+const PAGE_TITLE = copy('cattle.register.title.cancel')
 export const CANCEL_PAGE = 'cancel'
 
 /**
@@ -22,7 +22,7 @@ export function buildViewModel({ request, animal }) {
   return {
     pageTitle: PAGE_TITLE,
     heading: PAGE_TITLE,
-    calfEarTagNumber: formatEarTag(animal.earTagNumber),
+    calfEarTagNumber: formatEarTag(animal.earTagNumber) ?? '',
     backLinkHref: checkHref,
     keepHref: checkHref,
     formAction: calfPagePath(cph, submissionId, animalId, CANCEL_PAGE)

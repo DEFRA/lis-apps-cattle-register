@@ -12,8 +12,7 @@ export const CONFIRMATION_PAGE = 'confirmation'
  */
 export function buildViewModel({ request, calfCount }) {
   const { cph } = request.params
-  // LRS-2102 {count, plural, one {{count} calf birth registered} other {{count}...
-  const title = copy('LRS-2102', { count: calfCount })
+  const title = copy('cattle.register.title.confirmation', { count: calfCount })
 
   return {
     pageTitle: title,

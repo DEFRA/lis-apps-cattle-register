@@ -1,6 +1,3 @@
-{# LRS-2008 Back
-   LRS-2009 There is a problem
-   LRS-2010 Continue #}
 {% extends 'layouts/page.njk' %}
 
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
@@ -8,7 +5,7 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: copy('LRS-2008'),
+    text: "Back",
     href: backLinkHref
   }) }}
 {% endblock %}
@@ -18,7 +15,7 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: copy('LRS-2009'),
+          titleText: copy('cattle.register.heading.errorSummary'),
           errorList: errorList
         }) }}
       {% endif %}
@@ -54,7 +51,7 @@
         }) }}
 
         {{ govukButton({
-          text: copy('LRS-2010'),
+          text: "Continue",
           preventDoubleClick: true
         }) }}
       {% endcall %}

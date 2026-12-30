@@ -195,9 +195,9 @@ describe('buildViewModel()', () => {
     ['an unknown code', { field: 'surrogateDamEarTagNumber', code: 'unknown' }],
     [
       'a code of the other field',
-      { field: 'geneticDamEarTagNumber', code: 'notOnHolding' }
+      { field: 'geneticDamEarTagNumber', code: 'sameAsGeneticDam' }
     ],
-    ['an unknown field', { field: 'damType', code: 'required' }],
+    ['an unknown field', { field: 'dam', code: 'required' }],
     [
       'an inherited property name',
       { field: 'geneticDamEarTagNumber', code: 'toString' }
@@ -223,7 +223,7 @@ describe('buildViewModel()', () => {
     // Assert
     expect(error).toBeInstanceOf(Error)
     expect(error.message).toBe(
-      `No message for ${unworded.field} ${unworded.code}`
+      `No copy for cattle.register.error.${unworded.field}.${unworded.code}`
     )
   })
 })
