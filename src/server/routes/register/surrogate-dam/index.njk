@@ -1,3 +1,10 @@
+{# LRS-2008 Back
+   LRS-2009 There is a problem
+   LRS-2034 Official animal ear tag number: {earTagNumber}
+   LRS-2055 Genetic dam ear tag number (optional)
+   LRS-2056 Surrogate dam ear tag number
+   LRS-2024 Start typing the last 6 digits of the ear tag number and select from the...
+   LRS-2010 Continue #}
 {% extends 'layouts/page.njk' %}
 
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
@@ -5,7 +12,7 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back",
+    text: copy('LRS-2008'),
     href: backLinkHref
   }) }}
 {% endblock %}
@@ -15,12 +22,12 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: copy('LRS-2009'),
           errorList: errorList
         }) }}
       {% endif %}
 
-      <span class="govuk-caption-l">Official animal ear tag number: {{ calfEarTagNumber }}</span>
+      <span class="govuk-caption-l">{{ copy('LRS-2034', { earTagNumber: calfEarTagNumber }) }}</span>
       <h1 class="govuk-heading-l">{{ heading }}</h1>
 
       {% call lisForm({ action: formAction }) %}
@@ -30,7 +37,7 @@
           classes: "govuk-input--width-20",
           value: values.geneticDamEarTagNumber,
           label: {
-            text: "Genetic dam ear tag number (optional)",
+            text: copy('LRS-2055'),
             classes: "govuk-label--m"
           },
           errorMessage: fieldErrors.geneticDamEarTagNumber,
@@ -46,11 +53,11 @@
           containerClasses: "app-autocomplete--width-20",
           value: values.surrogateDamEarTagNumber,
           label: {
-            text: "Surrogate dam ear tag number",
+            text: copy('LRS-2056'),
             classes: "govuk-label--m"
           },
           hint: {
-            text: "Start typing the last 6 digits of the ear tag number and select from the list"
+            text: copy('LRS-2024')
           },
           errorMessage: fieldErrors.surrogateDamEarTagNumber,
           items: earTagItems,
@@ -59,7 +66,7 @@
         }) }}
 
         {{ govukButton({
-          text: "Continue",
+          text: copy('LRS-2010'),
           preventDoubleClick: true
         }) }}
       {% endcall %}

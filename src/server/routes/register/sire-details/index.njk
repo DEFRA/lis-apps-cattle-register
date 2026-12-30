@@ -1,3 +1,9 @@
+{# LRS-2008 Back
+   LRS-2009 There is a problem
+   LRS-2034 Official animal ear tag number: {earTagNumber}
+   LRS-2060 Sire ear tag number (optional)
+   LRS-2061 Sire name (optional)
+   LRS-2010 Continue #}
 {% extends 'layouts/page.njk' %}
 
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
@@ -5,7 +11,7 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back",
+    text: copy('LRS-2008'),
     href: backLinkHref
   }) }}
 {% endblock %}
@@ -15,12 +21,12 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: copy('LRS-2009'),
           errorList: errorList
         }) }}
       {% endif %}
 
-      <span class="govuk-caption-l">Official animal ear tag number: {{ calfEarTagNumber }}</span>
+      <span class="govuk-caption-l">{{ copy('LRS-2034', { earTagNumber: calfEarTagNumber }) }}</span>
       <h1 class="govuk-heading-l">{{ heading }}</h1>
 
       {% call lisForm({ action: formAction }) %}
@@ -30,7 +36,7 @@
           classes: "govuk-!-width-two-thirds",
           value: values.sireEarTagNumber,
           label: {
-            text: "Sire ear tag number (optional)",
+            text: copy('LRS-2060'),
             classes: "govuk-label--m"
           },
           errorMessage: fieldErrors.sireEarTagNumber,
@@ -43,14 +49,14 @@
           classes: "govuk-!-width-two-thirds",
           value: values.sireName,
           label: {
-            text: "Sire name (optional)",
+            text: copy('LRS-2061'),
             classes: "govuk-label--m"
           },
           errorMessage: fieldErrors.sireName
         }) }}
 
         {{ govukButton({
-          text: "Continue",
+          text: copy('LRS-2010'),
           preventDoubleClick: true
         }) }}
       {% endcall %}

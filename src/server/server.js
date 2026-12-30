@@ -7,6 +7,7 @@ import { contentSecurityPolicy } from '@defra/lis-infra-ui-services/content-secu
 import { csrfPlugin } from '@defra/lis-infra-ui-services/csrf'
 import { createNunjucksConfig } from '@defra/lis-infra-ui-services/nunjucks/plugin'
 
+import { copy } from '#server/copy/index.js'
 import { router } from './plugins/router.js'
 import { config } from '#config/config.js'
 import { pulse } from './plugins/pulse.js'
@@ -34,7 +35,8 @@ const moduleId = 'cattle-register'
 const nunjucksConfig = createNunjucksConfig({
   config,
   logger,
-  moduleId
+  moduleId,
+  copy
 })
 
 function getSupportedRoutes(server) {

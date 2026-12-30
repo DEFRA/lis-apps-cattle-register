@@ -1,14 +1,24 @@
+import { messageCode } from '@defra/lis-infra-ui-services/copy'
 import { formatEarTag } from '@defra/lis-infra-ui-services/nunjucks/filters'
 
+import { copy } from '#server/copy/index.js'
 import { backLinkPath, keepReturn } from '../check-return.js'
 import { echoed } from '../form-limits.js'
 import { calfPagePath } from '../paths.js'
-import { getMessage } from './messages.js'
 
 /** @import { SireDetailsAnswers } from '#server/journeys/register/sire-details.js' */
 
-const PAGE_TITLE = 'Sire details'
+const PAGE_TITLE = copy('LRS-2057') // LRS-2057 Sire details
 const FIELDS = ['sireEarTagNumber', 'sireName']
+
+const MESSAGE_CODES = {
+  sireEarTagNumber: {
+    tooLong: 'LRS-2058' // LRS-2058 Sire ear tag number must be 15 characters or fewer
+  },
+  sireName: {
+    tooLong: 'LRS-2059' // LRS-2059 Sire name must be 200 characters or fewer
+  }
+}
 
 /**
  * @param {object} answers
@@ -38,9 +48,16 @@ export function buildViewModel({
   errors = []
 }) {
   const { cph, submissionId, animalId } = request.params
+  const messages = errors.map(({ field, code }) => ({
+    field,
+    text: copy(messageCode(MESSAGE_CODES, field, code))
+  }))
 
   return {
-    pageTitle: errors.length ? `Error: ${PAGE_TITLE}` : PAGE_TITLE,
+    // LRS-2006 Error: {title}
+    pageTitle: errors.length
+      ? copy('LRS-2006', { title: PAGE_TITLE })
+      : PAGE_TITLE,
     heading: PAGE_TITLE,
     calfEarTagNumber: formatEarTag(calfEarTagNumber),
     backLinkHref: backLinkPath(
@@ -55,12 +72,12 @@ export function buildViewModel({
       sireEarTagNumber: echoed(values.sireEarTagNumber),
       sireName: echoed(values.sireName)
     },
-    errorList: errors.map((error) => ({
-      text: getMessage(error),
-      href: `#${error.field}`
+    errorList: messages.map(({ field, text }) => ({
+      text,
+      href: `#${field}`
     })),
     fieldErrors: Object.fromEntries(
-      errors.map((error) => [error.field, { text: getMessage(error) }])
+      messages.map(({ field, text }) => [field, { text }])
     )
   }
 }

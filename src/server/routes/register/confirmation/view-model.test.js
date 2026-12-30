@@ -31,4 +31,16 @@ describe('buildViewModel()', () => {
     expect(result.heading).toBe('1 calf birth registered')
     expect(result.pageTitle).toBe('1 calf birth registered')
   })
+
+  test('it words two births as cattle', () => {
+    // Arrange
+    const options = { request: REQUEST, calfCount: 2 }
+
+    // Act
+    const result = buildViewModel(options)
+
+    // Assert
+    expect(result.heading).toBe('2 cattle births registered')
+    expect(result.pageTitle).toBe('2 cattle births registered')
+  })
 })

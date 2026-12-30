@@ -8,7 +8,7 @@ import { damThatCalvedEarTag } from '../dam-that-calved.js'
 import { plainEarTag } from '@defra/lis-species-cattle'
 import { registration } from '#server/journeys/register/registration.js'
 import { SUBMIT_PAGE } from '../submit/view-model.js'
-import { MAX_CALVES } from './messages.js'
+import { MAX_CALVES } from './limits.js'
 import { buildViewModel } from './view-model.js'
 
 /**

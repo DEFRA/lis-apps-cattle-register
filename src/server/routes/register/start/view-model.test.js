@@ -88,4 +88,48 @@ describe('buildViewModel()', () => {
     expect(result.errorList).toEqual([{ text, href: '#startOrContinue' }])
     expect(result.fieldErrors).toEqual({ startOrContinue: { text } })
   })
+
+  test.each([
+    [
+      'startOrContinue',
+      'required',
+      'Select if you want to start a new registration or continue your draft registration'
+    ]
+  ])('it words %s %s', (field, code, expected) => {
+    // Arrange
+    const options = { request, draft, errors: [{ field, code }] }
+
+    // Act
+    const result = buildViewModel(options)
+
+    // Assert
+    expect(result.errorList.map(({ text }) => text)).toEqual([expected])
+    expect(result.fieldErrors).toEqual({ [field]: { text: expected } })
+  })
+
+  test.each([
+    ['an unknown field', { field: 'damType', code: 'required' }],
+    ['an unknown code', { field: 'startOrContinue', code: 'unknown' }],
+    [
+      'an inherited property name',
+      { field: 'startOrContinue', code: 'toString' }
+    ]
+  ])('it throws for %s', (_description, unworded) => {
+    // Arrange
+    const options = { request, draft, errors: [unworded] }
+    let error
+
+    // Act
+    try {
+      buildViewModel(options)
+    } catch (e) {
+      error = e
+    }
+
+    // Assert
+    expect(error).toBeInstanceOf(Error)
+    expect(error.message).toBe(
+      `No message for ${unworded.field} ${unworded.code}`
+    )
+  })
 })

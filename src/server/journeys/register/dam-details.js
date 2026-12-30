@@ -13,7 +13,7 @@ import { answer, REQUIRED } from './answer.js'
 
 /**
  * The dam details. Each rule's message is the code of its error, which the
- * page words in its messages.js.
+ * page words in its view model.
  */
 export const damDetailsSchema = Joi.object({
   damType: answer()

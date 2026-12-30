@@ -1,6 +1,7 @@
 import { formatEarTag } from '@defra/lis-infra-ui-services/nunjucks/filters'
 import { format, parse } from 'date-fns'
 
+import { copy } from '#server/copy/index.js'
 import { DATE_FORMAT } from '#server/common/helpers/calendar-date.js'
 import { CHECK_PAGE, withReturnToCheck } from '../check-return.js'
 import { calfPagePath } from '../paths.js'
@@ -8,11 +9,17 @@ import { breedListText } from '@defra/lis-species-cattle'
 
 /** @import { DraftAnimal } from '#server/services/be4fe/animal.js' */
 
-const PAGE_TITLE = 'Check calf details'
-const NOT_PROVIDED = 'Not provided'
+const PAGE_TITLE = copy('LRS-2062') // LRS-2062 Check calf details
+const NOT_PROVIDED = copy('LRS-2063') // LRS-2063 Not provided
 const SHOWN_DATE_FORMAT = 'd MMMM yyyy'
-const SEX_TEXT = { male: 'Male', female: 'Female' }
-const DAM_TYPE_TEXT = { genetic: 'Genetic', surrogate: 'Surrogate' }
+const SEX_TEXT = {
+  male: copy('LRS-2028'), // LRS-2028 Male
+  female: copy('LRS-2029') // LRS-2029 Female
+}
+const DAM_TYPE_TEXT = {
+  genetic: copy('LRS-2064'), // LRS-2064 Genetic
+  surrogate: copy('LRS-2065') // LRS-2065 Surrogate
+}
 
 /**
  * @param {string} dateOfBirth - D/M/YYYY, as saved
@@ -33,7 +40,8 @@ function row(key, value, { href, visuallyHiddenText }) {
     key: { text: key },
     value: { text: value },
     actions: {
-      items: [{ href, text: 'Change', visuallyHiddenText }]
+      // LRS-2066 Change
+      items: [{ href, text: copy('LRS-2066'), visuallyHiddenText }]
     }
   }
 }
@@ -48,28 +56,29 @@ function damRows(animal, changeHref) {
     const href = changeHref('surrogate-dam')
 
     return [
+      // LRS-2067 Genetic dam ear tag number
+      // LRS-2068 genetic dam ear tag number
       row(
-        'Genetic dam ear tag number',
+        copy('LRS-2067'),
         formatEarTag(animal.geneticDamEarTagNumber) || NOT_PROVIDED,
-        { href, visuallyHiddenText: 'genetic dam ear tag number' }
+        { href, visuallyHiddenText: copy('LRS-2068') }
       ),
-      row(
-        'Surrogate dam ear tag number',
-        formatEarTag(animal.surrogateDamEarTagNumber),
-        { href, visuallyHiddenText: 'surrogate dam ear tag number' }
-      )
+      // LRS-2056 Surrogate dam ear tag number
+      // LRS-2069 surrogate dam ear tag number
+      row(copy('LRS-2056'), formatEarTag(animal.surrogateDamEarTagNumber), {
+        href,
+        visuallyHiddenText: copy('LRS-2069')
+      })
     ]
   }
 
   return [
-    row(
-      'Genetic dam ear tag number',
-      formatEarTag(animal.geneticDamEarTagNumber),
-      {
-        href: changeHref('genetic-dam'),
-        visuallyHiddenText: 'genetic dam ear tag number'
-      }
-    )
+    // LRS-2067 Genetic dam ear tag number
+    // LRS-2068 genetic dam ear tag number
+    row(copy('LRS-2067'), formatEarTag(animal.geneticDamEarTagNumber), {
+      href: changeHref('genetic-dam'),
+      visuallyHiddenText: copy('LRS-2068')
+    })
   ]
 }
 
@@ -83,35 +92,49 @@ function summaryRows(animal, changeHref) {
   const sireDetailsHref = changeHref('sire-details')
 
   return [
-    row('Animal ear tag number', formatEarTag(animal.earTagNumber), {
+    // LRS-2023 Animal ear tag number
+    // LRS-2070 ear tag number
+    row(copy('LRS-2023'), formatEarTag(animal.earTagNumber), {
       href: calfDetailsHref,
-      visuallyHiddenText: 'ear tag number'
+      visuallyHiddenText: copy('LRS-2070')
     }),
-    row('Date of birth', formatDateOfBirth(animal.dateOfBirth), {
+    // LRS-2025 Date of birth
+    // LRS-2071 date of birth
+    row(copy('LRS-2025'), formatDateOfBirth(animal.dateOfBirth), {
       href: calfDetailsHref,
-      visuallyHiddenText: 'date of birth'
+      visuallyHiddenText: copy('LRS-2071')
     }),
-    row('Sex', SEX_TEXT[animal.sex], {
+    // LRS-2072 Sex
+    // LRS-2073 sex
+    row(copy('LRS-2072'), SEX_TEXT[animal.sex], {
       href: calfDetailsHref,
-      visuallyHiddenText: 'sex'
+      visuallyHiddenText: copy('LRS-2073')
     }),
-    row('Breed', breedListText(animal.breed), {
+    // LRS-2030 Breed
+    // LRS-2074 breed
+    row(copy('LRS-2030'), breedListText(animal.breed), {
       href: calfDetailsHref,
-      visuallyHiddenText: 'breed'
+      visuallyHiddenText: copy('LRS-2074')
     }),
-    row('Dam type', DAM_TYPE_TEXT[animal.damType], {
+    // LRS-2075 Dam type
+    // LRS-2076 dam type
+    row(copy('LRS-2075'), DAM_TYPE_TEXT[animal.damType], {
       href: changeHref('dam-details'),
-      visuallyHiddenText: 'dam type'
+      visuallyHiddenText: copy('LRS-2076')
     }),
     ...damRows(animal, changeHref),
+    // LRS-2077 Sire ear tag number
+    // LRS-2078 sire ear tag number
     row(
-      'Sire ear tag number',
+      copy('LRS-2077'),
       formatEarTag(animal.sireEarTagNumber) || NOT_PROVIDED,
-      { href: sireDetailsHref, visuallyHiddenText: 'sire ear tag number' }
+      { href: sireDetailsHref, visuallyHiddenText: copy('LRS-2078') }
     ),
-    row('Sire name', animal.sireName || NOT_PROVIDED, {
+    // LRS-2079 Sire name
+    // LRS-2080 sire name
+    row(copy('LRS-2079'), animal.sireName || NOT_PROVIDED, {
       href: sireDetailsHref,
-      visuallyHiddenText: 'sire name'
+      visuallyHiddenText: copy('LRS-2080')
     })
   ]
 }

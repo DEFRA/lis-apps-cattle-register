@@ -1,3 +1,17 @@
+{# LRS-2008 Back
+   LRS-2009 There is a problem
+   LRS-2087 Select the tag number from the list to update calf, dam and sire...
+   LRS-2088 Ready to send
+   LRS-2089 Incomplete
+   LRS-2090 Cattle births to register
+   LRS-2091 Tag number
+   LRS-2092 Status
+   LRS-2093 No calves have been added.
+   LRS-2094 Add more animals
+   LRS-2095 You can add calves from different dams or siblings from a multiple...
+   LRS-2096 Yes
+   LRS-2097 No
+   LRS-2010 Continue #}
 {% extends 'layouts/page.njk' %}
 
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
@@ -9,7 +23,7 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back",
+    text: copy('LRS-2008'),
     href: backLinkHref
   }) }}
 {% endblock %}
@@ -19,7 +33,7 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: copy('LRS-2009'),
           errorList: errorList
         }) }}
       {% endif %}
@@ -27,7 +41,7 @@
       <h1 class="govuk-heading-l">{{ heading }}</h1>
 
       <p class="govuk-body">
-        Select the tag number from the list to update calf, dam and sire details. You can use the status indicator to check which animals are ready to send.
+        {{ copy('LRS-2087') }}
       </p>
 
       {% if calves.length %}
@@ -38,9 +52,9 @@
           {% endset %}
           {% set statusHtml %}
             {% if calf.isReady %}
-              {{ govukTag({ text: "Ready to send", classes: "govuk-tag--green" }) }}
+              {{ govukTag({ text: copy('LRS-2088'), classes: "govuk-tag--green" }) }}
             {% else %}
-              {{ govukTag({ text: "Incomplete", classes: "govuk-tag--blue" }) }}
+              {{ govukTag({ text: copy('LRS-2089'), classes: "govuk-tag--blue" }) }}
             {% endif %}
           {% endset %}
           {% set calfRows = (calfRows.push([
@@ -49,20 +63,20 @@
           ]), calfRows) %}
         {% endfor %}
 
-        {% call lisScrollablePane({ label: "Cattle births to register" }) %}
+        {% call lisScrollablePane({ label: copy('LRS-2090') }) %}
           {{ govukTable({
             attributes: { id: "calves" },
-            caption: "Cattle births to register",
+            caption: copy('LRS-2090'),
             captionClasses: "govuk-visually-hidden",
             head: [
-              { text: "Tag number" },
-              { text: "Status", format: "numeric" }
+              { text: copy('LRS-2091') },
+              { text: copy('LRS-2092'), format: "numeric" }
             ],
             rows: calfRows
           }) }}
         {% endcall %}
       {% else %}
-        {{ govukInsetText({ text: "No calves have been added." }) }}
+        {{ govukInsetText({ text: copy('LRS-2093') }) }}
       {% endif %}
 
       {% call lisForm({ action: formAction }) %}
@@ -72,22 +86,22 @@
           name: "addAnother",
           fieldset: {
             legend: {
-              text: "Add more animals",
+              text: copy('LRS-2094'),
               classes: "govuk-fieldset__legend--m"
             }
           },
           hint: {
-            text: "You can add calves from different dams or siblings from a multiple birth."
+            text: copy('LRS-2095')
           },
           errorMessage: fieldErrors.addAnother,
           items: [
-            { value: "yes", text: "Yes", checked: values.addAnother == "yes" },
-            { value: "no", text: "No", checked: values.addAnother == "no" }
+            { value: "yes", text: copy('LRS-2096'), checked: values.addAnother == "yes" },
+            { value: "no", text: copy('LRS-2097'), checked: values.addAnother == "no" }
           ]
         }) }}
 
         {{ govukButton({
-          text: "Continue",
+          text: copy('LRS-2010'),
           preventDoubleClick: true
         }) }}
       {% endcall %}

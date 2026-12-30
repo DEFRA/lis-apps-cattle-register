@@ -15,7 +15,7 @@ import { DAM_MESSAGES, damThatCalved } from './dam-checks.js'
 
 /**
  * The genetic dam. Each rule's message is the code of its error, which the
- * page words in its messages.js. Validate it with the context dam-checks.js asks for.
+ * page words in its view model. Validate it with the context dam-checks.js asks for.
  */
 export const geneticDamSchema = Joi.object({
   geneticDamEarTagNumber: earTagNumber(damThatCalved).messages(DAM_MESSAGES)

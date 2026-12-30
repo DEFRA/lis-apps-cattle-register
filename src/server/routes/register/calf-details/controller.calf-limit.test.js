@@ -1,7 +1,7 @@
 import * as animalClient from '#server/services/be4fe/animal.js'
 import * as submissionClient from '#server/services/be4fe/submission.js'
 import * as dataClient from '#server/services/be4fe/data.js'
-import { MAX_CALVES } from '../tag-list/messages.js'
+import { MAX_CALVES } from '../tag-list/limits.js'
 import {
   calfDetailsController,
   calfDetailsSubmitController

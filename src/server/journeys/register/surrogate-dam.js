@@ -52,7 +52,7 @@ function surrogateDam(value, helpers) {
 /**
  * The genetic and surrogate dams, in the order of the fields on the page.
  * Each rule's message is the code of its error, which the page words in its
- * messages.js. Validate it with the context dam-checks.js asks for.
+ * view model. Validate it with the context dam-checks.js asks for.
  */
 export const surrogateDamSchema = Joi.object({
   geneticDamEarTagNumber: optionalEarTagNumber(),

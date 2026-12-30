@@ -1,3 +1,6 @@
+{# LRS-2008 Back
+   LRS-2009 There is a problem
+   LRS-2010 Continue #}
 {% extends 'layouts/page.njk' %}
 
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
@@ -5,7 +8,7 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back",
+    text: copy('LRS-2008'),
     href: backLinkHref
   }) }}
 {% endblock %}
@@ -15,7 +18,7 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: copy('LRS-2009'),
           errorList: errorList
         }) }}
       {% endif %}
@@ -51,7 +54,7 @@
         }) }}
 
         {{ govukButton({
-          text: "Continue",
+          text: copy('LRS-2010'),
           preventDoubleClick: true
         }) }}
       {% endcall %}

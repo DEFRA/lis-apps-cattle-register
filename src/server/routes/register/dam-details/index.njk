@@ -1,3 +1,9 @@
+{# LRS-2008 Back
+   LRS-2009 There is a problem
+   LRS-2034 Official animal ear tag number: {earTagNumber}
+   LRS-2035 Calf born via genetic dam
+   LRS-2036 Calf born via surrogate dam
+   LRS-2010 Continue #}
 {% extends 'layouts/page.njk' %}
 
 {% from "govuk/components/back-link/macro.njk" import govukBackLink %}
@@ -5,7 +11,7 @@
 
 {% block beforeContent %}
   {{ govukBackLink({
-    text: "Back",
+    text: copy('LRS-2008'),
     href: backLinkHref
   }) }}
 {% endblock %}
@@ -15,13 +21,13 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: copy('LRS-2009'),
           errorList: errorList
         }) }}
       {% endif %}
 
       {% set legendHtml %}
-        <span class="govuk-caption-l">Official animal ear tag number: {{ calfEarTagNumber }}</span>
+        <span class="govuk-caption-l">{{ copy('LRS-2034', { earTagNumber: calfEarTagNumber }) }}</span>
         <h1 class="govuk-fieldset__heading">{{ heading }}</h1>
       {% endset %}
 
@@ -39,19 +45,19 @@
           items: [
             {
               value: "genetic",
-              text: "Calf born via genetic dam",
+              text: copy('LRS-2035'),
               checked: values.damType == "genetic"
             },
             {
               value: "surrogate",
-              text: "Calf born via surrogate dam",
+              text: copy('LRS-2036'),
               checked: values.damType == "surrogate"
             }
           ]
         }) }}
 
         {{ govukButton({
-          text: "Continue",
+          text: copy('LRS-2010'),
           preventDoubleClick: true
         }) }}
       {% endcall %}

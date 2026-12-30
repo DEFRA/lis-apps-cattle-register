@@ -1,13 +1,20 @@
+import { messageCode } from '@defra/lis-infra-ui-services/copy'
 import { format } from 'date-fns'
 
+import { copy } from '#server/copy/index.js'
 import { toUkDate } from '#server/common/helpers/calendar-date.js'
 import { holdingOverviewPath, registerPath } from '../paths.js'
-import { getMessage } from './messages.js'
 
-const PAGE_TITLE = 'Start or continue birth registration'
+const PAGE_TITLE = copy('LRS-2001') // LRS-2001 Start or continue birth registration
 
 export const START_NEW = 'new'
 export const CONTINUE_DRAFT = 'continue'
+
+const MESSAGE_CODES = {
+  startOrContinue: {
+    required: 'LRS-2007' // LRS-2007 Select if you want to start a new registration or continue your draft...
+  }
+}
 
 /**
  * @param {object} options
@@ -24,12 +31,16 @@ export function buildViewModel({
   errors = []
 }) {
   const { cph } = request.params
-  const errorList = errors.map((error) => ({
-    text: getMessage(error),
-    href: `#${error.field}`
+  const messages = errors.map(({ field, code }) => ({
+    field,
+    text: copy(messageCode(MESSAGE_CODES, field, code))
+  }))
+  const errorList = messages.map(({ field, text }) => ({
+    text,
+    href: `#${field}`
   }))
   const fieldErrors = Object.fromEntries(
-    errors.map((error) => [error.field, { text: getMessage(error) }])
+    messages.map(({ field, text }) => [field, { text }])
   )
   const dateStarted = format(
     toUkDate(new Date(draft.createdDate)),
@@ -37,13 +48,19 @@ export function buildViewModel({
   )
 
   return {
-    pageTitle: errors.length ? `Error: ${PAGE_TITLE}` : PAGE_TITLE,
+    // LRS-2006 Error: {title}
+    pageTitle: errors.length
+      ? copy('LRS-2006', { title: PAGE_TITLE })
+      : PAGE_TITLE,
     heading: PAGE_TITLE,
-    notice:
-      'If you start a new registration, your previous draft will be deleted.',
-    startNewLabel: 'Start new registration',
-    continueLabel: 'Continue draft registration',
-    dateStartedHint: `Date started: ${dateStarted}`,
+    // LRS-2002 If you start a new registration, your previous draft will be deleted.
+    notice: copy('LRS-2002'),
+    // LRS-2003 Start new registration
+    startNewLabel: copy('LRS-2003'),
+    // LRS-2004 Continue draft registration
+    continueLabel: copy('LRS-2004'),
+    // LRS-2005 Date started: {date}
+    dateStartedHint: copy('LRS-2005', { date: dateStarted }),
     backLinkHref: holdingOverviewPath(cph),
     formAction: registerPath(cph),
     values: { startOrContinue },

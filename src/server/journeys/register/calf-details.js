@@ -113,7 +113,7 @@ function availableEarTag(value, helpers) {
 
 /**
  * A calf's details. Each rule's message is the code of its error, which the
- * page words in its messages.js. Validate it with, as context,
+ * page words in its view model. Validate it with, as context,
  * `availableEarTags` (the ear tags the calf can be given: the holding's
  * unallocated ones, and the one the calf already has).
  */

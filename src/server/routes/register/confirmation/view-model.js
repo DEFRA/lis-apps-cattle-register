@@ -1,16 +1,8 @@
 import { getMountPath } from '@defra/lis-hubs-infra-registry'
 
-export const CONFIRMATION_PAGE = 'confirmation'
+import { copy } from '#server/copy/index.js'
 
-/**
- * @param {number} calfCount
- * @returns {string} what was registered, a single calf worded as one
- */
-function registered(calfCount) {
-  return calfCount === 1
-    ? '1 calf birth registered'
-    : `${calfCount} cattle births registered`
-}
+export const CONFIRMATION_PAGE = 'confirmation'
 
 /**
  * @param {object} options
@@ -20,7 +12,8 @@ function registered(calfCount) {
  */
 export function buildViewModel({ request, calfCount }) {
   const { cph } = request.params
-  const title = registered(calfCount)
+  // LRS-2102 {count, plural, one {{count} calf birth registered} other {{count}...
+  const title = copy('LRS-2102', { count: calfCount })
 
   return {
     pageTitle: title,

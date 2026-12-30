@@ -61,4 +61,55 @@ describe('buildViewModel()', () => {
       }
     })
   })
+
+  test.each([
+    [
+      'damType',
+      'required',
+      'Select if the calf was born via a genetic or surrogate dam'
+    ]
+  ])('it words %s %s', (field, code, expected) => {
+    // Arrange
+    const options = {
+      request,
+      calfEarTagNumber: 'UK123456301550',
+      damType: '',
+      errors: [{ field, code }]
+    }
+
+    // Act
+    const result = buildViewModel(options)
+
+    // Assert
+    expect(result.errorList.map(({ text }) => text)).toEqual([expected])
+    expect(result.fieldErrors).toEqual({ [field]: { text: expected } })
+  })
+
+  test.each([
+    ['an unknown code', { field: 'damType', code: 'unknown' }],
+    ['an unknown field', { field: 'sex', code: 'required' }],
+    ['an inherited property name', { field: 'damType', code: 'toString' }]
+  ])('it throws for %s', (_description, unworded) => {
+    // Arrange
+    const options = {
+      request,
+      calfEarTagNumber: 'UK123456301550',
+      damType: '',
+      errors: [unworded]
+    }
+    let error
+
+    // Act
+    try {
+      buildViewModel(options)
+    } catch (e) {
+      error = e
+    }
+
+    // Assert
+    expect(error).toBeInstanceOf(Error)
+    expect(error.message).toBe(
+      `No message for ${unworded.field} ${unworded.code}`
+    )
+  })
 })

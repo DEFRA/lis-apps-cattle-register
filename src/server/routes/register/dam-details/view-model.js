@@ -1,10 +1,17 @@
+import { messageCode } from '@defra/lis-infra-ui-services/copy'
 import { formatEarTag } from '@defra/lis-infra-ui-services/nunjucks/filters'
 
+import { copy } from '#server/copy/index.js'
 import { backLinkPath, keepReturn } from '../check-return.js'
 import { calfPagePath } from '../paths.js'
-import { getMessage } from './messages.js'
 
-const PAGE_TITLE = 'Dam details'
+const PAGE_TITLE = copy('LRS-2032') // LRS-2032 Dam details
+
+const MESSAGE_CODES = {
+  damType: {
+    required: 'LRS-2033' // LRS-2033 Select if the calf was born via a genetic or surrogate dam
+  }
+}
 
 /**
  * @param {object} options
@@ -21,16 +28,23 @@ export function buildViewModel({
   errors = []
 }) {
   const { cph, submissionId, animalId } = request.params
-  const errorList = errors.map((error) => ({
-    text: getMessage(error),
-    href: `#${error.field}`
+  const messages = errors.map(({ field, code }) => ({
+    field,
+    text: copy(messageCode(MESSAGE_CODES, field, code))
+  }))
+  const errorList = messages.map(({ field, text }) => ({
+    text,
+    href: `#${field}`
   }))
   const fieldErrors = Object.fromEntries(
-    errors.map((error) => [error.field, { text: getMessage(error) }])
+    messages.map(({ field, text }) => [field, { text }])
   )
 
   return {
-    pageTitle: errors.length ? `Error: ${PAGE_TITLE}` : PAGE_TITLE,
+    // LRS-2006 Error: {title}
+    pageTitle: errors.length
+      ? copy('LRS-2006', { title: PAGE_TITLE })
+      : PAGE_TITLE,
     heading: PAGE_TITLE,
     calfEarTagNumber: formatEarTag(calfEarTagNumber),
     backLinkHref: backLinkPath(
