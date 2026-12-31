@@ -86,6 +86,60 @@ describe('buildViewModel()', () => {
       sireName: { text: 'Sire name must be 200 characters or fewer' }
     })
   })
+
+  test.each([
+    [
+      'sireEarTagNumber',
+      'tooLong',
+      'Sire ear tag number must be 15 characters or fewer'
+    ],
+    ['sireName', 'tooLong', 'Sire name must be 200 characters or fewer']
+  ])('it words %s %s', (field, code, expected) => {
+    // Arrange
+    const options = {
+      request,
+      calfEarTagNumber: 'UK123456301550',
+      values: { sireEarTagNumber: '', sireName: '' },
+      backPage: 'genetic-dam',
+      errors: [{ field, code }]
+    }
+
+    // Act
+    const result = buildViewModel(options)
+
+    // Assert
+    expect(result.errorList.map(({ text }) => text)).toEqual([expected])
+    expect(result.fieldErrors).toEqual({ [field]: { text: expected } })
+  })
+
+  test.each([
+    ['an unknown code', { field: 'sireName', code: 'unknown' }],
+    ['an unknown field', { field: 'dam', code: 'tooLong' }],
+    ['an inherited property name', { field: 'sireName', code: 'toString' }]
+  ])('it throws for %s', (_description, unworded) => {
+    // Arrange
+    const options = {
+      request,
+      calfEarTagNumber: 'UK123456301550',
+      values: { sireEarTagNumber: '', sireName: '' },
+      backPage: 'genetic-dam',
+      errors: [unworded]
+    }
+    let error
+
+    // Act
+    try {
+      buildViewModel(options)
+    } catch (e) {
+      error = e
+    }
+
+    // Assert
+    expect(error).toBeInstanceOf(Error)
+    expect(error.message).toBe(
+      `No copy for cattle.register.error.${unworded.field}.${unworded.code}`
+    )
+  })
 })
 
 describe('formValuesFrom()', () => {

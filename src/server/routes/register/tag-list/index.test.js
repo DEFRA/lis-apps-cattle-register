@@ -4,11 +4,13 @@ import { createNunjucksConfig } from '@defra/lis-infra-ui-services/nunjucks/plug
 import { describe, expect, test } from 'vitest'
 
 import { config } from '#config/config.js'
+import { copy } from '#server/copy/index.js'
 
 const { environment } = createNunjucksConfig({
   config,
   logger: {},
-  moduleId: 'cattle-register'
+  moduleId: 'cattle-register',
+  copy
 }).options.compileOptions
 const template = nunjucks.compile(
   readFileSync(new URL('./index.njk', import.meta.url), 'utf8'),

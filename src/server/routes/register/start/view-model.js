@@ -1,10 +1,11 @@
+import { errorMessages } from '@defra/lis-infra-ui-services/copy'
 import { format } from 'date-fns'
 
+import { copy } from '#server/copy/index.js'
 import { toUkDate } from '#server/common/helpers/calendar-date.js'
 import { holdingOverviewPath, registerPath } from '../paths.js'
-import { getMessage } from './messages.js'
 
-const PAGE_TITLE = 'Start or continue birth registration'
+const PAGE_TITLE = copy('cattle.register.title.start')
 
 export const START_NEW = 'new'
 export const CONTINUE_DRAFT = 'continue'
@@ -24,12 +25,10 @@ export function buildViewModel({
   errors = []
 }) {
   const { cph } = request.params
-  const errorList = errors.map((error) => ({
-    text: getMessage(error),
-    href: `#${error.field}`
-  }))
-  const fieldErrors = Object.fromEntries(
-    errors.map((error) => [error.field, { text: getMessage(error) }])
+  const { errorList, fieldErrors } = errorMessages(
+    copy,
+    'cattle.register.error',
+    errors
   )
   const dateStarted = format(
     toUkDate(new Date(draft.createdDate)),
@@ -37,13 +36,16 @@ export function buildViewModel({
   )
 
   return {
-    pageTitle: errors.length ? `Error: ${PAGE_TITLE}` : PAGE_TITLE,
+    pageTitle: errors.length
+      ? copy('cattle.register.title.errorPrefix', { title: PAGE_TITLE })
+      : PAGE_TITLE,
     heading: PAGE_TITLE,
-    notice:
-      'If you start a new registration, your previous draft will be deleted.',
+    notice: copy('cattle.register.hint.startOrContinue'),
     startNewLabel: 'Start new registration',
     continueLabel: 'Continue draft registration',
-    dateStartedHint: `Date started: ${dateStarted}`,
+    dateStartedHint: copy('cattle.register.hint.continueDraft', {
+      date: dateStarted
+    }),
     backLinkHref: holdingOverviewPath(cph),
     formAction: registerPath(cph),
     values: { startOrContinue },

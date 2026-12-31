@@ -15,12 +15,12 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: copy('cattle.register.heading.errorSummary'),
           errorList: errorList
         }) }}
       {% endif %}
 
-      <span class="govuk-caption-l">Official animal ear tag number: {{ calfEarTagNumber }}</span>
+      <span class="govuk-caption-l">{{ copy('cattle.register.heading.calfCaption', { earTagNumber: calfEarTagNumber }) }}</span>
       <h1 class="govuk-heading-l">{{ heading }}</h1>
 
       {% call lisForm({ action: formAction }) %}
@@ -30,7 +30,7 @@
           classes: "govuk-input--width-20",
           value: values.geneticDamEarTagNumber,
           label: {
-            text: "Genetic dam ear tag number (optional)",
+            text: copy('cattle.register.label.geneticDamEarTagNumber'),
             classes: "govuk-label--m"
           },
           errorMessage: fieldErrors.geneticDamEarTagNumber,
@@ -46,11 +46,11 @@
           containerClasses: "app-autocomplete--width-20",
           value: values.surrogateDamEarTagNumber,
           label: {
-            text: "Surrogate dam ear tag number",
+            text: copy('cattle.register.label.surrogateDamEarTagNumber'),
             classes: "govuk-label--m"
           },
           hint: {
-            text: "Start typing the last 6 digits of the ear tag number and select from the list"
+            text: copy('cattle.register.hint.surrogateDamEarTagNumber')
           },
           errorMessage: fieldErrors.surrogateDamEarTagNumber,
           items: earTagItems,

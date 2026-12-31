@@ -15,13 +15,13 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: copy('cattle.register.heading.errorSummary'),
           errorList: errorList
         }) }}
       {% endif %}
 
       {% set legendHtml %}
-        <span class="govuk-caption-l">Official animal ear tag number: {{ calfEarTagNumber }}</span>
+        <span class="govuk-caption-l">{{ copy('cattle.register.heading.calfCaption', { earTagNumber: calfEarTagNumber }) }}</span>
         <h1 class="govuk-fieldset__heading">{{ heading }}</h1>
       {% endset %}
 

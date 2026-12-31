@@ -1,10 +1,12 @@
+import { errorText } from '@defra/lis-infra-ui-services/copy'
 import { formatEarTag } from '@defra/lis-infra-ui-services/nunjucks/filters'
 
+import { copy } from '#server/copy/index.js'
 import { CHECK_PAGE } from '../check-return.js'
 import { calfPagePath, newCalfPath, submissionPath } from '../paths.js'
-import { getMessage } from './messages.js'
+import { MAX_CALVES } from './limits.js'
 
-const PAGE_TITLE = 'Register new cattle births'
+const PAGE_TITLE = copy('cattle.register.title.tagList')
 
 /**
  * @typedef {object} ListedCalf
@@ -37,25 +39,33 @@ export function buildViewModel({
     isReady
   }))
   const firstNotReady = items.find((item) => !item.isReady)
+  const messages = errors.map((error) => ({
+    field: error.field,
+    text: errorText(copy, 'cattle.register.error', error, {
+      values: { max: MAX_CALVES }
+    })
+  }))
   // The incomplete error is about a calf, not a field on this page, so it
   // links to the row link of the first calf to complete.
-  const hrefOf = ({ field }) =>
+  const hrefOf = (field) =>
     field === 'calves' ? `#${firstNotReady.id}` : `#${field}`
 
   return {
-    pageTitle: errors.length ? `Error: ${PAGE_TITLE}` : PAGE_TITLE,
+    pageTitle: errors.length
+      ? copy('cattle.register.title.errorPrefix', { title: PAGE_TITLE })
+      : PAGE_TITLE,
     heading: PAGE_TITLE,
     // With no calves left, back to where the first is added.
     backLinkHref: items.at(-1)?.href ?? newCalfPath(cph, submissionId),
     formAction: submissionPath(cph, submissionId),
     calves: items,
     values: { addAnother },
-    errorList: errors.map((error) => ({
-      text: getMessage(error),
-      href: hrefOf(error)
+    errorList: messages.map(({ field, text }) => ({
+      text,
+      href: hrefOf(field)
     })),
     fieldErrors: Object.fromEntries(
-      errors.map((error) => [error.field, { text: getMessage(error) }])
+      messages.map(({ field, text }) => [field, { text }])
     )
   }
 }

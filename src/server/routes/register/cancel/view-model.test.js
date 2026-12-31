@@ -30,4 +30,24 @@ describe('buildViewModel()', () => {
       formAction: `${CALF_PATH}/cancel`
     })
   })
+
+  test('it gives an empty ear tag number for a calf without one', () => {
+    // Arrange
+    const options = {
+      request: {
+        params: {
+          cph: '10/081/1234',
+          submissionId: '7ZK-M3Q-A9D',
+          animalId: 'UK123456301551'
+        }
+      },
+      animal: {}
+    }
+
+    // Act
+    const result = buildViewModel(options)
+
+    // Assert
+    expect(result.calfEarTagNumber).toBe('')
+  })
 })

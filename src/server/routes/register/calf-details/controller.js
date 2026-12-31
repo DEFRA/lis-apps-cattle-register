@@ -8,7 +8,7 @@ import { asHeld } from '#server/journeys/register/calf-details.js'
 import { registration } from '#server/journeys/register/registration.js'
 import { pathAfterSave } from '../check-return.js'
 import { submissionPath } from '../paths.js'
-import { MAX_CALVES } from '../tag-list/messages.js'
+import { MAX_CALVES } from '../tag-list/limits.js'
 import { buildViewModel, formValuesFrom } from './view-model.js'
 
 /** @import { Request, ResponseObject, ResponseToolkit } from '@hapi/hapi' */

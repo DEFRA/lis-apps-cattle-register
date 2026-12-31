@@ -7,12 +7,12 @@
         titleText: heading
       }) }}
 
-      <p class="govuk-body">You will receive a confirmation email.</p>
+      <p class="govuk-body">{{ copy('cattle.register.body.confirmationEmail') }}</p>
 
-      <h2 class="govuk-heading-m">What happens next</h2>
+      <h2 class="govuk-heading-m">{{ copy('cattle.register.heading.whatHappensNext') }}</h2>
 
       <p class="govuk-body">
-        New registrations may take up to 24 hours to appear in your cattle on holding list. You will receive a notification if your registrations are successful or we need further information.
+        {{ copy('cattle.register.body.whatHappensNext') }}
       </p>
 
       {{ govukButton({

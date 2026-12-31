@@ -16,7 +16,7 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: copy('cattle.register.heading.errorSummary'),
           errorList: errorList
         }) }}
       {% endif %}
@@ -32,11 +32,11 @@
           containerClasses: "app-autocomplete--width-20",
           value: values.earTagNumber,
           label: {
-            text: "Animal ear tag number",
+            text: copy('cattle.register.label.earTagNumber'),
             classes: "govuk-label--m"
           },
           hint: {
-            text: "Start typing the last 6 digits of the ear tag number and select from the list"
+            text: copy('cattle.register.hint.earTagNumber')
           },
           errorMessage: fieldErrors.earTagNumber,
           items: earTagItems,
@@ -49,11 +49,11 @@
           name: "dateOfBirth",
           value: values.dateOfBirth,
           label: {
-            text: "Date of birth",
+            text: copy('cattle.register.label.dateOfBirth'),
             classes: "govuk-label--m"
           },
           hint: {
-            text: "Select from the calendar or enter manually, for example 27/3/2026"
+            text: copy('cattle.register.hint.dateOfBirth')
           },
           errorMessage: fieldErrors.dateOfBirth,
           maxDate: maxDateOfBirth
@@ -65,7 +65,7 @@
           name: "sex",
           fieldset: {
             legend: {
-              text: "Sex of the calf",
+              text: copy('cattle.register.label.sex'),
               classes: "govuk-fieldset__legend--m"
             }
           },
@@ -83,11 +83,11 @@
           containerClasses: "app-autocomplete--width-20",
           value: values.breed,
           label: {
-            text: "Breed",
+            text: copy('cattle.register.label.breed'),
             classes: "govuk-label--m"
           },
           hint: {
-            text: "Start typing the breed or breed code and select from the list, or enter it in full"
+            text: copy('cattle.register.hint.breed')
           },
           errorMessage: fieldErrors.breed,
           items: breedItems,

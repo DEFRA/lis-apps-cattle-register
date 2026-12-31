@@ -1,10 +1,11 @@
+import { errorMessages } from '@defra/lis-infra-ui-services/copy'
 import { formatEarTag } from '@defra/lis-infra-ui-services/nunjucks/filters'
 
+import { copy } from '#server/copy/index.js'
 import { backLinkPath, keepReturn } from '../check-return.js'
 import { calfPagePath } from '../paths.js'
-import { getMessage } from './messages.js'
 
-const PAGE_TITLE = 'Dam details'
+const PAGE_TITLE = copy('cattle.register.title.damDetails')
 
 /**
  * @param {object} options
@@ -21,16 +22,16 @@ export function buildViewModel({
   errors = []
 }) {
   const { cph, submissionId, animalId } = request.params
-  const errorList = errors.map((error) => ({
-    text: getMessage(error),
-    href: `#${error.field}`
-  }))
-  const fieldErrors = Object.fromEntries(
-    errors.map((error) => [error.field, { text: getMessage(error) }])
+  const { errorList, fieldErrors } = errorMessages(
+    copy,
+    'cattle.register.error',
+    errors
   )
 
   return {
-    pageTitle: errors.length ? `Error: ${PAGE_TITLE}` : PAGE_TITLE,
+    pageTitle: errors.length
+      ? copy('cattle.register.title.errorPrefix', { title: PAGE_TITLE })
+      : PAGE_TITLE,
     heading: PAGE_TITLE,
     calfEarTagNumber: formatEarTag(calfEarTagNumber),
     backLinkHref: backLinkPath(

@@ -19,7 +19,7 @@
     <div class="govuk-grid-column-two-thirds">
       {% if errorList.length %}
         {{ govukErrorSummary({
-          titleText: "There is a problem",
+          titleText: copy('cattle.register.heading.errorSummary'),
           errorList: errorList
         }) }}
       {% endif %}
@@ -27,7 +27,7 @@
       <h1 class="govuk-heading-l">{{ heading }}</h1>
 
       <p class="govuk-body">
-        Select the tag number from the list to update calf, dam and sire details. You can use the status indicator to check which animals are ready to send.
+        {{ copy('cattle.register.body.tagList') }}
       </p>
 
       {% if calves.length %}
@@ -62,7 +62,7 @@
           }) }}
         {% endcall %}
       {% else %}
-        {{ govukInsetText({ text: "No calves have been added." }) }}
+        {{ govukInsetText({ text: copy('cattle.register.body.noCalves') }) }}
       {% endif %}
 
       {% call lisForm({ action: formAction }) %}
@@ -72,12 +72,12 @@
           name: "addAnother",
           fieldset: {
             legend: {
-              text: "Add more animals",
+              text: copy('cattle.register.label.addAnother'),
               classes: "govuk-fieldset__legend--m"
             }
           },
           hint: {
-            text: "You can add calves from different dams or siblings from a multiple birth."
+            text: copy('cattle.register.hint.addAnother')
           },
           errorMessage: fieldErrors.addAnother,
           items: [

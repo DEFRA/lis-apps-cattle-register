@@ -16,7 +16,7 @@
       <h1 class="govuk-heading-l">{{ heading }}</h1>
 
       <p class="govuk-body">
-        By sending this cattle birth registration you are confirming that, to the best of your knowledge, the details you are providing are correct.
+        {{ copy('cattle.register.body.submit') }}
       </p>
 
       {% call lisForm({ action: formAction }) %}

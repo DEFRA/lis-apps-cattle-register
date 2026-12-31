@@ -100,4 +100,56 @@ describe('buildViewModel()', () => {
       }
     ])
   })
+
+  test.each([
+    [
+      'addAnother',
+      'required',
+      'Select yes to add additional animals or no to continue'
+    ],
+    ['addAnother', 'noCalves', 'Add at least one animal before continuing'],
+    [
+      'addAnother',
+      'tooMany',
+      'You can add up to 50 animals to one registration. Select no to continue'
+    ],
+    [
+      'calves',
+      'incomplete',
+      'Complete all required animal details before continuing'
+    ]
+  ])('it words %s %s', (field, code, expected) => {
+    // Arrange
+    const options = { request, calves: [unfinished], errors: [{ field, code }] }
+
+    // Act
+    const result = buildViewModel(options)
+
+    // Assert
+    expect(result.errorList.map(({ text }) => text)).toEqual([expected])
+    expect(result.fieldErrors).toEqual({ [field]: { text: expected } })
+  })
+
+  test.each([
+    ['an unknown code', { field: 'addAnother', code: 'unknown' }],
+    ['an unknown field', { field: 'dam', code: 'required' }],
+    ['an inherited property name', { field: 'calves', code: 'toString' }]
+  ])('it throws for %s', (_description, unworded) => {
+    // Arrange
+    const options = { request, calves: [unfinished], errors: [unworded] }
+    let error
+
+    // Act
+    try {
+      buildViewModel(options)
+    } catch (e) {
+      error = e
+    }
+
+    // Assert
+    expect(error).toBeInstanceOf(Error)
+    expect(error.message).toBe(
+      `No copy for cattle.register.error.${unworded.field}.${unworded.code}`
+    )
+  })
 })

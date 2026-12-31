@@ -1,7 +1,9 @@
+import { errorMessages } from '@defra/lis-infra-ui-services/copy'
 import { breedListText, breedOptions } from '@defra/lis-species-cattle'
 
 import { format } from 'date-fns'
 
+import { copy } from '#server/copy/index.js'
 import { DATE_FORMAT, toUkDate } from '#server/common/helpers/calendar-date.js'
 import { backLinkPath, keepReturn } from '../check-return.js'
 import { echoed } from '../form-limits.js'
@@ -11,11 +13,10 @@ import {
   submissionPath,
   newCalfPath
 } from '../paths.js'
-import { getMessage } from './messages.js'
 
 /** @import { CalfDetailsAnswers } from '#server/journeys/register/calf-details.js' */
 
-const PAGE_TITLE = 'Calf details'
+const PAGE_TITLE = copy('cattle.register.title.calfDetails')
 const FIELDS = ['earTagNumber', 'dateOfBirth', 'sex', 'breed']
 
 /**
@@ -54,16 +55,16 @@ export function buildViewModel({
   // A warning is shown as an error is, so that it is not missed; its page
   // can be continued from as it is.
   const problems = [...errors, ...warnings]
-  const errorList = problems.map((problem) => ({
-    text: getMessage(problem),
-    href: `#${problem.field}`
-  }))
-  const fieldErrors = Object.fromEntries(
-    problems.map((problem) => [problem.field, { text: getMessage(problem) }])
+  const { errorList, fieldErrors } = errorMessages(
+    copy,
+    'cattle.register.error',
+    problems
   )
 
   return {
-    pageTitle: problems.length ? `Error: ${PAGE_TITLE}` : PAGE_TITLE,
+    pageTitle: problems.length
+      ? copy('cattle.register.title.errorPrefix', { title: PAGE_TITLE })
+      : PAGE_TITLE,
     heading: PAGE_TITLE,
     // The first calf is where the registration starts; any other is
     // reached from the list of calves.

@@ -126,4 +126,104 @@ describe('buildViewModel()', () => {
       surrogateDamEarTagNumber: 'UK200000000007'
     })
   })
+
+  test.each([
+    [
+      'geneticDamEarTagNumber',
+      'tooLong',
+      'Genetic dam ear tag number must be 15 characters or fewer'
+    ],
+    [
+      'surrogateDamEarTagNumber',
+      'required',
+      'Enter the ear tag number of the surrogate dam'
+    ],
+    [
+      'surrogateDamEarTagNumber',
+      'tooLong',
+      'Surrogate dam ear tag number must be 15 characters or fewer'
+    ],
+    [
+      'surrogateDamEarTagNumber',
+      'notOnHolding',
+      'Enter the ear tag number of a dam on this holding'
+    ],
+    [
+      'surrogateDamEarTagNumber',
+      'under15Months',
+      'The dam appears to be under 15-months old'
+    ],
+    [
+      'surrogateDamEarTagNumber',
+      'over20Years',
+      'The surrogate dam appears to be over 20 years old'
+    ],
+    [
+      'surrogateDamEarTagNumber',
+      'calvedIn240Days',
+      'The dam appears to have given birth in the past 240 days.'
+    ],
+    [
+      'surrogateDamEarTagNumber',
+      'twoCalvesIn240Days',
+      'The dam appears to have already given birth to two or more calves within the last 240 days.'
+    ],
+    [
+      'surrogateDamEarTagNumber',
+      'sameAsGeneticDam',
+      'The genetic dam and surrogate dam ear tag numbers cannot be the same'
+    ]
+  ])('it words %s %s', (field, code, expected) => {
+    // Arrange
+    const options = {
+      request,
+      calfEarTagNumber: CALF_EAR_TAG,
+      values: EMPTY,
+      earTagItems: [],
+      errors: [{ field, code }]
+    }
+
+    // Act
+    const result = buildViewModel(options)
+
+    // Assert
+    expect(result.errorList.map(({ text }) => text)).toEqual([expected])
+    expect(result.fieldErrors).toEqual({ [field]: { text: expected } })
+  })
+
+  test.each([
+    ['an unknown code', { field: 'surrogateDamEarTagNumber', code: 'unknown' }],
+    [
+      'a code of the other field',
+      { field: 'geneticDamEarTagNumber', code: 'sameAsGeneticDam' }
+    ],
+    ['an unknown field', { field: 'dam', code: 'required' }],
+    [
+      'an inherited property name',
+      { field: 'geneticDamEarTagNumber', code: 'toString' }
+    ]
+  ])('it throws for %s', (_description, unworded) => {
+    // Arrange
+    const options = {
+      request,
+      calfEarTagNumber: CALF_EAR_TAG,
+      values: EMPTY,
+      earTagItems: [],
+      errors: [unworded]
+    }
+    let error
+
+    // Act
+    try {
+      buildViewModel(options)
+    } catch (e) {
+      error = e
+    }
+
+    // Assert
+    expect(error).toBeInstanceOf(Error)
+    expect(error.message).toBe(
+      `No copy for cattle.register.error.${unworded.field}.${unworded.code}`
+    )
+  })
 })

@@ -1,6 +1,7 @@
 import { formatEarTag } from '@defra/lis-infra-ui-services/nunjucks/filters'
 import { format, parse } from 'date-fns'
 
+import { copy } from '#server/copy/index.js'
 import { DATE_FORMAT } from '#server/common/helpers/calendar-date.js'
 import { CHECK_PAGE, withReturnToCheck } from '../check-return.js'
 import { calfPagePath } from '../paths.js'
@@ -8,7 +9,7 @@ import { breedListText } from '@defra/lis-species-cattle'
 
 /** @import { DraftAnimal } from '#server/services/be4fe/animal.js' */
 
-const PAGE_TITLE = 'Check calf details'
+const PAGE_TITLE = copy('cattle.register.title.checkCalfDetails')
 const NOT_PROVIDED = 'Not provided'
 const SHOWN_DATE_FORMAT = 'd MMMM yyyy'
 const SEX_TEXT = { male: 'Male', female: 'Female' }
